@@ -1,0 +1,151 @@
+.master-legend-help-button {
+  margin: 0;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--link);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.master-legend-help-button:hover,
+.master-legend-help-button:focus-visible {
+  color: var(--link);
+  background: var(--surface-hover);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+.master-legend-help-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.master-legend-help-button svg {
+  width: 18px;
+  height: 18px;
+  color: inherit;
+}
+.master-legend-help-popup {
+  position: fixed;
+  visibility: hidden;
+  z-index: 220;
+  box-sizing: border-box;
+  max-height: calc(100svh - 32px);
+  overflow: auto;
+  padding: 14px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px #0003;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.master-legend-help-popup > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.master-legend-help-popup button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+}
+.master-legend-help-popup svg {
+  width: 18px;
+  height: 18px;
+}
+.master-version-column-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.master-version-column-label .master-legend-help-button {
+  background: transparent;
+  border-color: transparent;
+}
+
+.master-version-column-label
+  .master-legend-help-button:is(
+    :hover,
+    :focus-visible,
+    [aria-expanded="true"]
+  ) {
+  background: var(--surface);
+}
+
+.master-legend-help-popup p {
+  margin: 0.75rem 0 0;
+}
+
+.master-legend-items {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0.75rem 0 0;
+}
+
+.master-legend-items > div {
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--border);
+}
+
+.master-legend-items dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+
+.master-legend-items dd {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+}
+
+.master-legend-items .table-action-sample {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.master-legend-items .table-action-sample svg {
+  width: 15px;
+  height: 15px;
+}
+
+@keyframes master-legend-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes master-legend-help-turn {
+  from {
+    transform: rotate(-16deg) scale(0.85);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.app-shell:not([data-interface-motion="reduced"]))
+    .master-legend-help-popup {
+    animation: master-legend-arrive 200ms ease-out;
+  }
+  .app-shell:not([data-interface-motion="reduced"])
+    .master-legend-help-button:is(
+      :hover,
+      :focus-visible,
+      [aria-expanded="true"]
+    )
+    > svg {
+    animation: master-legend-help-turn 280ms ease-out;
+  }
+}

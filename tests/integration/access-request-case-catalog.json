@@ -1,0 +1,1193 @@
+{
+  "schema_version": 1,
+  "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+  "logical_case_count": 25,
+  "counting_rule": "Logical coverage IDs, not 25 executed tests. A method mapped to multiple risks counts once per actual execution. Backend evidence and QA executions remain distinct.",
+  "runtime_execution_authorized": false,
+  "runtime_project": "tfm-platform-qa-63356fc05c24",
+  "base_url": "http://127.0.0.1:15176",
+  "browser_budget": {
+    "submit_resend": 3,
+    "confirmation": 3,
+    "admin_logins": 1,
+    "workers": 1,
+    "retries": 0,
+    "max_failures": 1,
+    "quota_reset": false,
+    "activated_applicant_normal_logins": 1,
+    "sse_normal_logins": 1,
+    "total_normal_logins_with_sse": 3,
+    "public_submit_resend_authorized_total": 5,
+    "public_submit_resend_actual_total": 5,
+    "first_failed_lifecycle_attempts": 2,
+    "corrected_lifecycle_attempts": 3,
+    "confirmation_posts_actual_total": 4,
+    "normal_logins_actual_total_with_sse": 5,
+    "admin_normal_logins_actual_total": 2,
+    "activated_applicant_logins_actual_total": 2,
+    "sse_normal_logins_actual_total": 1
+  },
+  "prerequisites": [
+    "Root source freeze, exact images, QA update and execution window",
+    "Existing synthetic configured COM/STC and actor authorized for both; QA tests do not change memberships/grants",
+    "INC001_ACCESS_REQUEST_ADMIN_PROFILE explicitly selects profiles.NAME or team_profiles.NAME; no guessed actor",
+    "INC001_QA_BACKEND_IMAGE exact candidate digest; Mailpit read guard verifies container project/service/image",
+    "INC001_QA_ACCESS_REQUEST=contract119-approved; no Mailpit host URL, no Gmail",
+    "Existing app runner/QA lock, traces/screenshots/video disabled by default; only explicit token-free captures",
+    "AccessRequestMail included in Integration queue-idle preparation and saturation evidence",
+    "Owner run IDs, exact source/test/contract hashes and individual outcomes before marking mapped cases passed"
+  ],
+  "cases": [
+    {
+      "id": "AR-C01",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_nine_operations_preserve_public_and_session_boundary"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C02",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_public_responses_cannot_project_identity_or_request_state"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C03",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_public_input_has_no_role_permission_or_scope_injection"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C04",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_confirmation_is_write_only_post_without_account_projection"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C05",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_administrative_list_excludes_reason_and_unverified_states"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C06",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_decisions_require_cas_and_operation_uuid_without_implicit_role"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-C07",
+      "kind": "qa_contract",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/test_access_request_contract.py",
+          "method": "AccessRequestContract.test_notification_has_static_destination_and_no_request_identity_fields"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Static only. Prior host records remain separate; no runtime claim."
+    },
+    {
+      "id": "AR-P01",
+      "kind": "qa_isolated_pg",
+      "status": "root_individual_pass_parent_failed",
+      "targets": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "PublicAccessRequestHTTP.test_public_options_have_only_configured_codes_and_names"
+        },
+        {
+          "file": "tests/integration/access_request_boundary_scenarios.py",
+          "method": "PublicOptionsUnavailable.test_no_configured_areas_fails_closed_503"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_public_options_are_configured_codes_only_and_pending_unverified_never_listed"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_public_options_are_configured_codes_only_and_pending_unverified_never_listed",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "executed_by": "Root",
+          "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+          "method": "access_request_boundary_scenarios.PublicOptionsUnavailable.test_no_configured_areas_fails_closed_503",
+          "individual_result": "passed",
+          "parent_result": "failed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-remaining-five-actual.txt",
+          "output_sha256": "379075fb6f4febcad6fa1e605a4dc8230a5adf80d30cc66da3b58e22cd4aa069"
+        }
+      ],
+      "notes": "Prepared collection; requires Root-approved isolated execution. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-P02",
+      "kind": "qa_isolated_pg",
+      "status": "root_individual_pass_parent_failed",
+      "targets": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "PublicAccessRequestHTTP.test_all_public_posts_reject_missing_csrf_without_account_effect"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "Root",
+          "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+          "method": "access_request_scenarios.PublicAccessRequestHTTP.test_all_public_posts_reject_missing_csrf_without_account_effect",
+          "individual_result": "passed",
+          "parent_result": "failed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-remaining-five-actual.txt",
+          "output_sha256": "379075fb6f4febcad6fa1e605a4dc8230a5adf80d30cc66da3b58e22cd4aa069"
+        }
+      ],
+      "notes": "Prepared collection; requires Root-approved isolated execution."
+    },
+    {
+      "id": "AR-P03",
+      "kind": "qa_isolated_pg",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_public_receipts_existing_unknown_and_dedupe_are_uniform_and_csrf_closed"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_public_receipts_existing_unknown_and_dedupe_are_uniform_and_csrf_closed",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Use owner evidence; QA P03 four-call alternative is prepared but excluded from final collection. Owner mocks admission: no real rate-limit exhaustion claim. Never run P03 additionally on QA15176. Backend results verified from ledger and individual output; source mapping alone is not counted.",
+      "prepared_alternatives_excluded": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "PublicAccessRequestHTTP.test_uniform_existing_new_replay_and_resend_never_create_accounts"
+        }
+      ]
+    },
+    {
+      "id": "AR-P04",
+      "kind": "qa_isolated_pg",
+      "status": "prepared_not_executed",
+      "targets": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "PublicAccessRequestHTTP.test_confirmation_get_and_invalid_post_cannot_create_session_or_account"
+        }
+      ],
+      "execution_evidence": [],
+      "notes": "Prepared collection; requires Root-approved isolated execution."
+    },
+    {
+      "id": "AR-P05",
+      "kind": "qa_isolated_pg",
+      "status": "root_single_method_rerun_passed_original_parent_retained_failed",
+      "targets": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "Root",
+          "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+          "method": "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii",
+          "individual_result": "failed",
+          "parent_result": "failed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-remaining-five-actual.txt",
+          "output_sha256": "379075fb6f4febcad6fa1e605a4dc8230a5adf80d30cc66da3b58e22cd4aa069"
+        },
+        {
+          "executed_by": "Root",
+          "run_id": "148ce2bc-370a-45be-a6eb-9f0e282588f1",
+          "method": "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "test_source_sha256": "f9f58bb3e47e01bd6b7dfb853c32b7fc191ca6dbebbf871e41c99a4cf2575397",
+          "output": ".artifacts/access-request-anonymous-read-rerun-actual.txt",
+          "output_sha256": "81a2a53dd1049a40165d2ef24640e1e7ca615bd5cd2e5c6562fb889ed4d53b2f"
+        }
+      ],
+      "notes": "Prepared collection; requires Root-approved isolated execution.",
+      "correction": {
+        "scope": "QA expectation only; Backend/policy unchanged",
+        "before": "401",
+        "after": "403 AND code not_authenticated",
+        "preserved": [
+          "no email",
+          "no results",
+          "all account/grant/link/session/mail rows unchanged"
+        ],
+        "corrected_test_source_sha256": "f9f58bb3e47e01bd6b7dfb853c32b7fc191ca6dbebbf871e41c99a4cf2575397",
+        "next_label": "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii",
+        "runtime_rerun_authorized": false,
+        "rerun": {
+          "executed_by": "Root",
+          "run_id": "148ce2bc-370a-45be-a6eb-9f0e282588f1",
+          "method": "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "test_source_sha256": "f9f58bb3e47e01bd6b7dfb853c32b7fc191ca6dbebbf871e41c99a4cf2575397",
+          "output": ".artifacts/access-request-anonymous-read-rerun-actual.txt",
+          "output_sha256": "81a2a53dd1049a40165d2ef24640e1e7ca615bd5cd2e5c6562fb889ed4d53b2f"
+        }
+      }
+    },
+    {
+      "id": "AR-P06",
+      "kind": "qa_isolated_pg",
+      "status": "root_individual_pass_parent_failed",
+      "targets": [
+        {
+          "file": "tests/integration/access_request_scenarios.py",
+          "method": "AccessRequestCapacity.test_full_capacity_precedes_existing_account_duplicate_and_resend"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "Root",
+          "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+          "method": "access_request_scenarios.AccessRequestCapacity.test_full_capacity_precedes_existing_account_duplicate_and_resend",
+          "individual_result": "passed",
+          "parent_result": "failed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-remaining-five-actual.txt",
+          "output_sha256": "379075fb6f4febcad6fa1e605a4dc8230a5adf80d30cc66da3b58e22cd4aa069"
+        }
+      ],
+      "notes": "Prepared collection; requires Root-approved isolated execution."
+    },
+    {
+      "id": "AR-S01",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_public_flow_has_no_identity_grants_or_notice_before_verification"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_expired_token_resend_within_window_and_new_submission_after_window"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_public_flow_has_no_identity_grants_or_notice_before_verification",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_expired_token_resend_within_window_and_new_submission_after_window",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Owner source exists; execution evidence pending. Do not repeat to increase counts. S01 token TTL1800 and request window86400; owner-local clock focal, no runtime clock changes. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-S02",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_verified_payload_is_not_replaced_or_revoked_by_submit_or_resend"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_verified_payload_is_not_replaced_or_revoked_by_submit_or_resend",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Owner source exists; execution evidence pending. Do not repeat to increase counts. S01 token TTL1800 and request window86400; owner-local clock focal, no runtime clock changes. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-S03",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_visibility_is_all_original_areas_before_count_and_detail_and_supervisor_denied"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_visibility_is_all_original_areas_before_count_and_detail_and_supervisor_denied",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Owner source exists; execution evidence pending. Do not repeat to increase counts. S01 token TTL1800 and request window86400; owner-local clock focal, no runtime clock changes. Backend results verified from ledger and individual output; source mapping alone is not counted. Existing executed full-area visibility/count assertion reused; prepared 21-row pagination alternative not executed or claimed.",
+      "prepared_alternatives_excluded": [
+        {
+          "file": "tests/integration/access_request_boundary_scenarios.py",
+          "method": "AccessRequestBoundary.test_full_area_authority_filters_before_twenty_row_pagination"
+        }
+      ]
+    },
+    {
+      "id": "AR-S04",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_notice_dedup_no_pii_public_uuid_and_revocation_hides_mark_and_groups"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_approve_subset_idempotent_no_implicit_grants_and_current_detail_schema"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_notice_dedup_no_pii_public_uuid_and_revocation_hides_mark_and_groups",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_approve_subset_idempotent_no_implicit_grants_and_current_detail_schema",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Owner source exists; execution evidence pending. Do not repeat to increase counts. S01 token TTL1800 and request window86400; owner-local clock focal, no runtime clock changes. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-S05",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_approve_subset_idempotent_no_implicit_grants_and_current_detail_schema"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_approval_foreign_area_revision_and_direct_invitation_conflicts_are_atomic"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_failed_invitation_rolls_back_approval_account_and_memberships"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_reject_optional_reason_no_account_and_later_new_request_preserves_history"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_approve_subset_idempotent_no_implicit_grants_and_current_detail_schema",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_approval_foreign_area_revision_and_direct_invitation_conflicts_are_atomic",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_failed_invitation_rolls_back_approval_account_and_memberships",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_reject_optional_reason_no_account_and_later_new_request_preserves_history",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Owner source exists; execution evidence pending. Do not repeat to increase counts. S01 token TTL1800 and request window86400; owner-local clock focal, no runtime clock changes. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-S06",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestRaceTests.test_simultaneous_approve_reject_has_one_atomic_winner"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestRaceTests.test_direct_invitation_and_approval_cannot_duplicate_identity_or_mail"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestRaceTests.test_simultaneous_confirm_resend_cannot_verify_a_superseded_generation"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestRaceTests.test_two_submissions_same_email_cannot_duplicate_request_or_mail"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "6469e739-4b1f-4a5f-942d-387696f12f04",
+          "method": "tests.test_access_requests.AccessRequestRaceTests.test_simultaneous_approve_reject_has_one_atomic_winner",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-races.txt",
+          "output_sha256": "695819769cd9fc1e1c9c8e21cdafb74a5be1ba9aa573cfb3c7a2439bd009a4a0"
+        },
+        {
+          "run_id": "6469e739-4b1f-4a5f-942d-387696f12f04",
+          "method": "tests.test_access_requests.AccessRequestRaceTests.test_direct_invitation_and_approval_cannot_duplicate_identity_or_mail",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-races.txt",
+          "output_sha256": "695819769cd9fc1e1c9c8e21cdafb74a5be1ba9aa573cfb3c7a2439bd009a4a0"
+        },
+        {
+          "run_id": "6469e739-4b1f-4a5f-942d-387696f12f04",
+          "method": "tests.test_access_requests.AccessRequestRaceTests.test_simultaneous_confirm_resend_cannot_verify_a_superseded_generation",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-races.txt",
+          "output_sha256": "695819769cd9fc1e1c9c8e21cdafb74a5be1ba9aa573cfb3c7a2439bd009a4a0"
+        },
+        {
+          "run_id": "6469e739-4b1f-4a5f-942d-387696f12f04",
+          "method": "tests.test_access_requests.AccessRequestRaceTests.test_two_submissions_same_email_cannot_duplicate_request_or_mail",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-races.txt",
+          "output_sha256": "695819769cd9fc1e1c9c8e21cdafb74a5be1ba9aa573cfb3c7a2439bd009a4a0"
+        }
+      ],
+      "notes": "Owner added real concurrency coverage during preparation; QA prepared race copies are excluded from final selection. Await owner evidence, do not repeat. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-S07",
+      "kind": "qa_isolated_pg",
+      "status": "root_and_backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_nullable_outbox_actor_and_request_notice_target_have_database_guards"
+        },
+        {
+          "file": "tests/integration/access_request_regression_scenarios.py",
+          "method": "AccessRequestLegacyMigration.test_0014_and_0005_preserve_all_45_legacy_tables_rows_and_private_files"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_nullable_outbox_actor_and_request_notice_target_have_database_guards",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "executed_by": "Root",
+          "run_id": "30b50224-f829-4fb0-ad01-fcbd8b3a97d0",
+          "method": "access_request_regression_scenarios.AccessRequestLegacyMigration.test_0014_and_0005_preserve_all_45_legacy_tables_rows_and_private_files",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "test_source_sha256": "9fcc9d98b3eeaa5e245a13cea1a0a228032e0767346b6adcf12a035fdb322384",
+          "output": ".artifacts/access-request-pg-historical-migration-actual.txt",
+          "output_sha256": "839b2cb163c7b238178880d5290edddec86953b302e3b563b7127543e580bf46",
+          "observed": {
+            "legacy_tables": 45,
+            "new_tables": 5,
+            "typed_sql_checks": 4,
+            "private_files_preserved": 1
+          }
+        }
+      ],
+      "notes": "Direct SQL negatives on isolated test DB; no legacy grants/history changes. Backend results verified from ledger and individual output; source mapping alone is not counted. Root historical migration also proved direct SQL CHECK23514; no repeated QA SQL block.",
+      "prepared_alternatives_excluded": [
+        {
+          "file": "tests/integration/access_request_boundary_scenarios.py",
+          "method": "AccessRequestBoundary.test_sql_rejects_incoherent_state_outbox_actor_and_notice_reference"
+        }
+      ]
+    },
+    {
+      "id": "AR-M01",
+      "kind": "backend_owner_source_mapping",
+      "status": "partial_backend_evidence_qa_or_host_pending",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestHostTests.test_ciphertext_and_fingerprints_are_purpose_separated"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_worker_blocks_superseded_or_verified_envelope_and_never_uses_gmail_for_test"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_worker_blocks_superseded_or_verified_envelope_and_never_uses_gmail_for_test",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "Pending owner evidence; source mapping is not a pass. Mail body/token never retained. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-M02",
+      "kind": "backend_owner_source_mapping",
+      "status": "backend_evidence_linked",
+      "targets": [
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_finite_capacity_is_uniform_before_existing_account_suppression"
+        },
+        {
+          "file": "backend/tests/test_access_requests.py",
+          "method": "AccessRequestFlowTests.test_capture_worker_smtp_outside_transaction_and_cas_uncertain_no_replay"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_finite_capacity_is_uniform_before_existing_account_suppression",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        },
+        {
+          "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+          "method": "tests.test_access_requests.AccessRequestFlowTests.test_capture_worker_smtp_outside_transaction_and_cas_uncertain_no_replay",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+          "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0"
+        }
+      ],
+      "notes": "SMTP sender mocked by owner PG test; actual synthetic Mailpit reception belongs only B02/B03. Queue-idle support must include AccessRequestMail. Backend results verified from ledger and individual output; source mapping alone is not counted."
+    },
+    {
+      "id": "AR-B01",
+      "kind": "qa_browser",
+      "status": "qa_corrected_focal_passed_original_failure_preserved",
+      "targets": [
+        {
+          "file": "tests/e2e/specs/access-request-public.spec.ts",
+          "method": "AR-B01 entrada publica 320 oscuro teclado y confirmacion explicita sin alta"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "QA",
+          "run_id": "7d69bfa3-8416-40bd-9f25-5db9fbb03c07",
+          "individual_result": "failed",
+          "parent_result": "failed",
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-public-20261022T041056493Z\\output.txt",
+          "output_sha256": "28060fd0462af4d76acbb6183c914759ea91958577dd66597413cd12d970f24b",
+          "observed_failure": "Dark-theme assertion received light before any submission, confirmation or login."
+        },
+        {
+          "executed_by": "QA",
+          "run_id": "249246e7-9d5f-47ab-9d72-0b93ca1d0172",
+          "title": "AR-B01 entrada publica 320 oscuro teclado y confirmacion explicita sin alta",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "duration_ms": 3376,
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "verified_images": {
+            "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9",
+            "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd"
+          },
+          "source_stable": true,
+          "report": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-public-focal-20261022T041253413Z\\results.json",
+          "report_sha256": "487ea2ae83715f32a2a0b9f3d37a09ad4a79e4254fd35c7a29682eb91a9966de",
+          "command_ids": [
+            "qa-access-request-public-focal",
+            "frontend-tests",
+            "source-image-compare"
+          ]
+        }
+      ],
+      "notes": "Zero submit/resend, one invalid confirmation POST; desktop/320 dark/keyboard.",
+      "correction": {
+        "change": "Remove concurrent OS colorScheme emulation; use actual theme UI control only, retain strict data-theme dark assertion.",
+        "code_under_test_changed": false,
+        "corrected_test_source_sha256": "935a78ebba0c9be90d35bbb4e145642d0dbaddd1222ac26089d3e8ebd805a03b",
+        "rerun_executed": true
+      }
+    },
+    {
+      "id": "AR-B02",
+      "kind": "qa_browser",
+      "status": "qa_role_compatible_rerun_passed_original_failure_preserved",
+      "targets": [
+        {
+          "file": "tests/e2e/specs/access-request-lifecycle.spec.ts",
+          "method": "AR-B02 aprobar invitar activar con correo Mailpit y sesion admin normal"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "QA",
+          "run_id": "d2037d2b-f59a-4449-a0d1-58f710d4e794",
+          "individual_result": "failed",
+          "parent_result": "failed",
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "observed_failure": "Actual Me effective capabilities empty for Viewer+accounts.read, consistent with inherited role ceiling; preceding activation/login completed.",
+          "preservation": "Original request/account retained; never edited to force a pass."
+        },
+        {
+          "executed_by": "QA",
+          "run_id": "0c093828-6146-4240-abb7-e0eb8cc8e363",
+          "title": "AR-B02 aprobar invitar activar con correo Mailpit y sesion admin normal",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "duration_ms": 13533,
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "verified_images": {
+            "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd",
+            "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9"
+          },
+          "source_stable": true,
+          "report": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-lifecycle-corrected-20261022T041804970Z\\results.json",
+          "report_sha256": "eeecfdcd8e43dec245d2678e3532d7edf4a771d4274e875c9a263dcedf79a9e3",
+          "command_ids": [
+            "qa-access-request-lifecycle-corrected",
+            "frontend-tests",
+            "source-image-compare"
+          ],
+          "safe_result": {
+            "case_id": "AR-B02",
+            "request_id": "fabac4ec-6044-407d-b5c4-9a813eecc657",
+            "account_id": "d4c9882b-c930-4006-a77a-14380cd2b1ae",
+            "public_attempts": 2,
+            "admin_logins": 1,
+            "activated_applicant_normal_logins": 1,
+            "mailpit_messages": 2,
+            "activation": "accepted",
+            "activation_created_session": false,
+            "actual_me_roles_verified": [
+              "COM:administrator",
+              "STC:viewer"
+            ],
+            "actual_me_effective_grants": 1,
+            "prior_failed_run_public_attempts": 2,
+            "cumulative_public_attempts": 4
+          }
+        }
+      ],
+      "notes": "Two origin attempts: submit+immediate resend. Actual Mailpit verification then exactly one approval+activation email. Explicit roles and one nondelegable permission. Normal admin login once. Candidate preparation now proves activation sessionless first, then one normal applicant login and actual /auth/me ID/active status/two viewer contexts/exactly one COM accounts.read nondelegable grant. No mock or extra admin login.",
+      "correction": {
+        "scope": "QA role/expected effective scope only; no App change",
+        "role_COM": "administrator",
+        "role_STC": "viewer",
+        "explicit_grants": [
+          {
+            "area": "COM",
+            "capability": "accounts.read",
+            "resource_id": null,
+            "delegable": false
+          }
+        ],
+        "actual_me_effective_grants": 1,
+        "original_account_preserved": true
+      }
+    },
+    {
+      "id": "AR-B03",
+      "kind": "qa_browser",
+      "status": "qa_passed_in_corrected_pair_original_not_run_preserved",
+      "targets": [
+        {
+          "file": "tests/e2e/specs/access-request-lifecycle.spec.ts",
+          "method": "AR-B03 rechazar conserva historia sin cuenta invitacion ni correo adicional"
+        }
+      ],
+      "execution_evidence": [
+        {
+          "executed_by": "QA",
+          "run_id": "d2037d2b-f59a-4449-a0d1-58f710d4e794",
+          "individual_result": "not_run",
+          "parent_result": "failed"
+        },
+        {
+          "executed_by": "QA",
+          "run_id": "0c093828-6146-4240-abb7-e0eb8cc8e363",
+          "title": "AR-B03 rechazar conserva historia sin cuenta invitacion ni correo adicional",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "duration_ms": 8446,
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "verified_images": {
+            "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd",
+            "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9"
+          },
+          "source_stable": true,
+          "report": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-lifecycle-corrected-20261022T041804970Z\\results.json",
+          "report_sha256": "eeecfdcd8e43dec245d2678e3532d7edf4a771d4274e875c9a263dcedf79a9e3",
+          "command_ids": [
+            "qa-access-request-lifecycle-corrected",
+            "frontend-tests",
+            "source-image-compare"
+          ],
+          "safe_result": {
+            "case_id": "AR-B03",
+            "request_id": "757fa35e-682f-46cf-be28-f5b4b3683f11",
+            "public_attempts": 3,
+            "prior_failed_run_public_attempts": 2,
+            "cumulative_public_attempts": 5,
+            "admin_logins": 1,
+            "memory_session_reused": true,
+            "account": null,
+            "mailpit_messages": 1
+          }
+        }
+      ],
+      "notes": "Third origin attempt. Same admin actual cookies only in memory, /auth/me200+ID before new context, no fallback login. No rejection email."
+    }
+  ],
+  "final_selection": {
+    "qa_pg_collection": null,
+    "qa_pg_test_count": 0,
+    "browser_specs": [
+      "tests/e2e/specs/access-request-public.spec.ts",
+      "tests/e2e/specs/access-request-lifecycle.spec.ts"
+    ],
+    "browser_test_count": 3,
+    "owner_evidence_pending": [
+      "tests.test_access_requests.AccessRequestHostTests (only if no existing host evidence supplied)"
+    ],
+    "owner_selection_warning": "Use focal race_checks, not RaceTests class directly: it inherits flow tests. Do not execute inherited flow twice.",
+    "excluded_qa_alternatives": [
+      "PublicAccessRequestHTTP.test_uniform_existing_new_replay_and_resend_never_create_accounts",
+      "AccessRequestBoundary.test_concurrent_approve_reject_commits_exactly_one_decision",
+      "AccessRequestBoundary.test_concurrent_direct_invitation_and_approval_never_duplicate_or_link_existing",
+      "AccessRequestBoundary.test_full_area_authority_filters_before_twenty_row_pagination",
+      "AccessRequestBoundary.test_sql_rejects_incoherent_state_outbox_actor_and_notice_reference",
+      "access_request_regression_scenarios.AccessRequestLegacyMigration.test_0014_and_0005_preserve_all_45_legacy_tables_rows_and_private_files"
+    ],
+    "authorization": "PREPARED ONLY. Root freeze, candidate and lock/window still required.",
+    "owner_completed_do_not_repeat": [
+      "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+      "6469e739-4b1f-4a5f-942d-387696f12f04",
+      "e3f20e01-e210-4b57-84ea-175e9b77fedc",
+      "577aa7da-f061-480d-8454-83563df37c7b"
+    ],
+    "qa_remaining_rationale": [
+      "No remaining PG block selected. Four original individual passes and one corrected actual rerun remain separate. Browser3 and existing SSE1 require candidate QA stage and Root window."
+    ],
+    "sse_regression": {
+      "file": "tests/e2e/specs/platform-boundaries.spec.ts",
+      "title": "Plataforma efimera SSE real fallback changes y revocacion",
+      "status": "qa_actual_candidate_passed",
+      "actor": "existing synthetic profiles.empty",
+      "login_budget": 1,
+      "effects": "Own synthetic profile notices and own session revocation only; no submit/resend quota consumption",
+      "authorization": "Candidate images and Root execution window required",
+      "execution_evidence": [
+        {
+          "executed_by": "QA",
+          "run_id": "d4edb347-2b9f-4fc3-ab41-a8c4eb92fb26",
+          "title": "Plataforma efimera SSE real fallback changes y revocacion",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "duration_ms": 56390,
+          "application_sha256": "15ac5180806ab4716c9903b9b8a9725946f521c9cecbfc87d4abdf805574e312",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "verified_images": {
+            "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd",
+            "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9"
+          },
+          "source_stable": true,
+          "report": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-sse-20261022T041528125Z\\results.json",
+          "report_sha256": "4a97c3ea9b40873951ec27be56e1466269a14f557197357cc6a017b9707645a0",
+          "command_ids": [
+            "qa-platform-realtime",
+            "frontend-tests",
+            "source-image-compare"
+          ]
+        }
+      ]
+    },
+    "migration_completed_do_not_repeat": "30b50224-f829-4fb0-ad01-fcbd8b3a97d0",
+    "qa_pg_initial_selection": "access_request_pg_selection: five already executed; do not repeat",
+    "qa_pg_next_label": null,
+    "browser_preparation_plan": "tests/integration/access-request-browser-plan.json",
+    "candidate_images": {
+      "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9",
+      "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd"
+    },
+    "browser_fixture_adapter": {
+      "path": "tests/integration/access_request_browser_fixture.py",
+      "sha256": "21e27f43d97df83aae660641b717c66d57930250b961db6cb6491ca2cacb6eb7",
+      "status": "prepared_not_executed",
+      "profile_for_Root_review": "team_profiles.admin",
+      "requires": "Root independent HTTP confirmation, then existing lock and review"
+    },
+    "fixture_execution": {
+      "executed_by": "QA",
+      "run_id": "f0d6b786-c23e-4431-8ffb-25ac768b030e",
+      "status": "passed",
+      "new_scopes": 2,
+      "new_areas": [
+        "COM",
+        "STC"
+      ],
+      "memberships_added": 2,
+      "grants_added": 12,
+      "new_users": 0,
+      "previous_areas_preserved": 3,
+      "quota_operations": 0,
+      "public_options_http_status": 200,
+      "source_sha256": "4dd8a3e5461472ee5a62eb2d5d3ed1219c40d287cab74b20efbe78ea37517542"
+    },
+    "browser_remaining_tests": 0,
+    "sse_remaining_tests": 0,
+    "browser_completed_run_ids": [
+      "249246e7-9d5f-47ab-9d72-0b93ca1d0172",
+      "0c093828-6146-4240-abb7-e0eb8cc8e363",
+      "d4edb347-2b9f-4fc3-ab41-a8c4eb92fb26"
+    ]
+  },
+  "backend_execution_blocks": [
+    {
+      "block": "flow",
+      "run_id": "1bb42430-e87e-4e9b-b6cf-931736a27b67",
+      "result": "passed",
+      "executed_test_count": 18,
+      "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+      "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+      "source_stable": true,
+      "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-flow.txt",
+      "output_sha256": "a87d44fb87fa79211c785c9bd4ec37a26c8c33b520fda13be8c6fa9425b901b0",
+      "individual_methods": [
+        "tests.test_access_requests.AccessRequestFlowTests.test_approval_foreign_area_revision_and_direct_invitation_conflicts_are_atomic",
+        "tests.test_access_requests.AccessRequestFlowTests.test_approve_subset_idempotent_no_implicit_grants_and_current_detail_schema",
+        "tests.test_access_requests.AccessRequestFlowTests.test_capture_worker_smtp_outside_transaction_and_cas_uncertain_no_replay",
+        "tests.test_access_requests.AccessRequestFlowTests.test_catalog_and_delegation_errors_cannot_create_partial_account",
+        "tests.test_access_requests.AccessRequestFlowTests.test_distributor_rechecks_recipients_and_nullable_actor_is_strictly_typed",
+        "tests.test_access_requests.AccessRequestFlowTests.test_expired_token_resend_within_window_and_new_submission_after_window",
+        "tests.test_access_requests.AccessRequestFlowTests.test_failed_invitation_rolls_back_approval_account_and_memberships",
+        "tests.test_access_requests.AccessRequestFlowTests.test_finite_capacity_is_uniform_before_existing_account_suppression",
+        "tests.test_access_requests.AccessRequestFlowTests.test_mail_fifth_retry_terminal_stranded_uncertain_and_stale_finish_cas",
+        "tests.test_access_requests.AccessRequestFlowTests.test_notice_dedup_no_pii_public_uuid_and_revocation_hides_mark_and_groups",
+        "tests.test_access_requests.AccessRequestFlowTests.test_nullable_outbox_actor_and_request_notice_target_have_database_guards",
+        "tests.test_access_requests.AccessRequestFlowTests.test_public_flow_has_no_identity_grants_or_notice_before_verification",
+        "tests.test_access_requests.AccessRequestFlowTests.test_public_options_are_configured_codes_only_and_pending_unverified_never_listed",
+        "tests.test_access_requests.AccessRequestFlowTests.test_public_receipts_existing_unknown_and_dedupe_are_uniform_and_csrf_closed",
+        "tests.test_access_requests.AccessRequestFlowTests.test_reject_optional_reason_no_account_and_later_new_request_preserves_history",
+        "tests.test_access_requests.AccessRequestFlowTests.test_verified_payload_is_not_replaced_or_revoked_by_submit_or_resend",
+        "tests.test_access_requests.AccessRequestFlowTests.test_visibility_is_all_original_areas_before_count_and_detail_and_supervisor_denied",
+        "tests.test_access_requests.AccessRequestFlowTests.test_worker_blocks_superseded_or_verified_envelope_and_never_uses_gmail_for_test"
+      ],
+      "limits": [
+        "not browser evidence",
+        "no real SMTP claim",
+        "separate block, never a combined QA suite"
+      ]
+    },
+    {
+      "block": "races",
+      "run_id": "6469e739-4b1f-4a5f-942d-387696f12f04",
+      "result": "passed",
+      "executed_test_count": 4,
+      "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+      "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+      "source_stable": true,
+      "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-races.txt",
+      "output_sha256": "695819769cd9fc1e1c9c8e21cdafb74a5be1ba9aa573cfb3c7a2439bd009a4a0",
+      "individual_methods": [
+        "tests.test_access_requests.AccessRequestRaceTests.test_two_submissions_same_email_cannot_duplicate_request_or_mail",
+        "tests.test_access_requests.AccessRequestRaceTests.test_simultaneous_approve_reject_has_one_atomic_winner",
+        "tests.test_access_requests.AccessRequestRaceTests.test_simultaneous_confirm_resend_cannot_verify_a_superseded_generation",
+        "tests.test_access_requests.AccessRequestRaceTests.test_direct_invitation_and_approval_cannot_duplicate_identity_or_mail"
+      ],
+      "limits": [
+        "not browser evidence",
+        "no real SMTP claim",
+        "separate block, never a combined QA suite"
+      ]
+    },
+    {
+      "block": "legacy-mail",
+      "run_id": "e3f20e01-e210-4b57-84ea-175e9b77fedc",
+      "result": "passed",
+      "executed_test_count": 15,
+      "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+      "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+      "source_stable": true,
+      "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-legacy-mail.txt",
+      "output_sha256": "556c5515de4477d4a5ea162f46466695c4a92717577b65fbb457bacec88d39df",
+      "individual_methods": [
+        "tests.test_mail_worker_locks.MailWorkerLockTests.test_capture_and_gmail_send_outside_atomic_and_release_delivery_user_link_locks",
+        "tests.test_mail_worker_locks.MailWorkerLockTests.test_capture_connect_failure_retry_but_ambiguous_failure_uncertain_and_outer_atomic_denied",
+        "tests.test_mail_worker_locks.MailWorkerLockTests.test_capture_crash_keeps_committed_sending_and_becomes_uncertain_without_replay",
+        "tests.test_mail_worker_locks.MailWorkerLockTests.test_revoked_link_before_snapshot_blocks_without_calling_transport",
+        "tests.test_mail_worker_locks.MailWorkerLockTests.test_stale_result_does_not_overwrite_reconciled_attempt_or_duplicate_audit",
+        "tests.test_mail_routing.MailRoutingTests.test_administrative_delivery_dto_contains_no_payload_or_recipient",
+        "tests.test_mail_routing.MailRoutingTests.test_ambiguous_and_stranded_sending_are_terminal_without_replay",
+        "tests.test_mail_routing.MailRoutingTests.test_anonymous_recovery_for_real_known_and_unknown_is_uniform_and_offline",
+        "tests.test_mail_routing.MailRoutingTests.test_expired_ineligible_and_sender_changed_are_blocked",
+        "tests.test_mail_routing.MailRoutingTests.test_interruption_after_committed_claim_never_automatically_retries",
+        "tests.test_mail_routing.MailRoutingTests.test_new_real_origin_sender_bound_and_sent_acceptance_timestamp",
+        "tests.test_mail_routing.MailRoutingTests.test_real_login_and_password_change_work_with_real_mail_disabled",
+        "tests.test_mail_routing.MailRoutingTests.test_recovery_keeps_enqueued_origin_and_old_resend_links_do_not_send",
+        "tests.test_mail_routing.MailRoutingTests.test_synthetic_always_capture_and_legacy_real_never_promoted",
+        "tests.test_access.AccessTests.test_mail_failure_diagnostic_and_password_change"
+      ],
+      "limits": [
+        "not browser evidence",
+        "no real SMTP claim",
+        "separate block, never a combined QA suite"
+      ]
+    },
+    {
+      "block": "legacy-activation",
+      "run_id": "577aa7da-f061-480d-8454-83563df37c7b",
+      "result": "passed",
+      "executed_test_count": 1,
+      "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+      "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+      "source_stable": true,
+      "output": ".artifacts/access-request-pg-964ff282cc254b58972460db5439670e-legacy-activation.txt",
+      "output_sha256": "12b32a30cbcec561c0020861d125bd7f67f3e1eccb34ccd49fd43c5ff8269575",
+      "individual_methods": [
+        "tests.test_access.AccessTests.test_invitation_reactivation_retains_id"
+      ],
+      "limits": [
+        "not browser evidence",
+        "no real SMTP claim",
+        "separate block, never a combined QA suite"
+      ]
+    }
+  ],
+  "supplemental_risks": [
+    {
+      "risk": "historical-migration-preservation",
+      "status": "root_evidence_linked",
+      "file": "tests/integration/access_request_regression_scenarios.py",
+      "method": "AccessRequestLegacyMigration.test_0014_and_0005_preserve_all_45_legacy_tables_rows_and_private_files",
+      "execution_evidence": [
+        {
+          "executed_by": "Root",
+          "run_id": "30b50224-f829-4fb0-ad01-fcbd8b3a97d0",
+          "method": "access_request_regression_scenarios.AccessRequestLegacyMigration.test_0014_and_0005_preserve_all_45_legacy_tables_rows_and_private_files",
+          "individual_result": "passed",
+          "parent_result": "passed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "test_source_sha256": "9fcc9d98b3eeaa5e245a13cea1a0a228032e0767346b6adcf12a035fdb322384",
+          "output": ".artifacts/access-request-pg-historical-migration-actual.txt",
+          "output_sha256": "839b2cb163c7b238178880d5290edddec86953b302e3b563b7127543e580bf46",
+          "observed": {
+            "legacy_tables": 45,
+            "new_tables": 5,
+            "typed_sql_checks": 4,
+            "private_files_preserved": 1
+          }
+        }
+      ]
+    },
+    {
+      "risk": "real-redis-public-quotas",
+      "status": "root_individual_pass_parent_failed",
+      "file": "tests/integration/access_request_regression_scenarios.py",
+      "method": "AccessRequestRealQuota.test_real_redis_uniform_email_suppression_origin_429_and_separate_confirmation",
+      "execution_evidence": [
+        {
+          "executed_by": "Root",
+          "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+          "method": "access_request_regression_scenarios.AccessRequestRealQuota.test_real_redis_uniform_email_suppression_origin_429_and_separate_confirmation",
+          "individual_result": "passed",
+          "parent_result": "failed",
+          "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+          "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+          "output": ".artifacts/access-request-pg-remaining-five-actual.txt",
+          "output_sha256": "379075fb6f4febcad6fa1e605a4dc8230a5adf80d30cc66da3b58e22cd4aa069"
+        }
+      ]
+    }
+  ],
+  "remaining_five_execution": {
+    "run_id": "a1a13289-7388-44fc-8135-39d4a5485d7c",
+    "parent_result": "failed",
+    "individual_passed": [
+      "access_request_boundary_scenarios.PublicOptionsUnavailable.test_no_configured_areas_fails_closed_503",
+      "access_request_scenarios.PublicAccessRequestHTTP.test_all_public_posts_reject_missing_csrf_without_account_effect",
+      "access_request_scenarios.AccessRequestCapacity.test_full_capacity_precedes_existing_account_duplicate_and_resend",
+      "access_request_regression_scenarios.AccessRequestRealQuota.test_real_redis_uniform_email_suppression_origin_429_and_separate_confirmation"
+    ],
+    "individual_failed": [
+      "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii"
+    ],
+    "counting_rule": "Four actual passes under failed parent a1a13289 plus a separate actual one-method rerun. No combined 5/5 execution claimed.",
+    "corrected_single_method_rerun": {
+      "executed_by": "Root",
+      "run_id": "148ce2bc-370a-45be-a6eb-9f0e282588f1",
+      "method": "access_request_scenarios.PublicAccessRequestHTTP.test_administrative_reads_require_session_without_pii",
+      "individual_result": "passed",
+      "parent_result": "passed",
+      "backend_sha256": "cddeaf8f1adb7be8a6d5b7374c1bc9ed1cb544e315c1a513bda4cabf88aaade0",
+      "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+      "test_source_sha256": "f9f58bb3e47e01bd6b7dfb853c32b7fc191ca6dbebbf871e41c99a4cf2575397",
+      "output": ".artifacts/access-request-anonymous-read-rerun-actual.txt",
+      "output_sha256": "81a2a53dd1049a40165d2ef24640e1e7ca615bd5cd2e5c6562fb889ed4d53b2f"
+    }
+  },
+  "visual_review": {
+    "inspected": [
+      "B01 320px dark form",
+      "B02 approved desktop pending activation",
+      "B03 dark rejection modal"
+    ],
+    "limitation": "B03 screenshot captures transient Cargando state after decision; final backend account-null and rejected-history assertions passed. Do not claim a final detailed rejection-modal visual certification.",
+    "final_rejection_capture": "Unavailable: authorized browser/admin context closed and RAM session cleared at end of B03. Root forbids another login; retain transient screenshot, no final detailed rejection-modal visual claim.",
+    "additional_logins_for_capture": 0
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "status": "prepared-for-Root-review-only",
+  "docker_start_authorized": false,
+  "docker_started": false,
+  "project": "tfm-qa-static-proxy-20261022-8f31a6c2",
+  "task_root": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2",
+  "compose_source": "E:/Maestria/TFM/plataforma-backoffice/tests/integration/resource-static-proxy.compose.json",
+  "compose_runtime": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/compose.json",
+  "empty_env": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/empty.env",
+  "sources": {
+    "Frontend": {
+      "file_count": 405,
+      "sha256": "27be14dbeb33f79c683184aea561ae5b957224ccb751783bb511571c88824069"
+    },
+    "Backend": {
+      "file_count": 258,
+      "sha256": "6b28f9046a16038c4a30d78ae6ba2052d7f6f7595a7efdb55998bc03c8e062dd"
+    }
+  },
+  "images": {
+    "frontend": "sha256:9aefd456555a776ed9963768ed4e0ca10566bbcbd8032a01f390f3bd49471331",
+    "backend_and_private_python_stub": "sha256:4e0b2d3dfc935a44882e7b07b5b82a2cc603d5de8d5cc831ce84e327b6ccbc16"
+  },
+  "containers": [
+    "tfm-qa-static-proxy-20261022-8f31a6c2-frontend",
+    "tfm-qa-static-proxy-20261022-8f31a6c2-backend",
+    "tfm-qa-static-proxy-20261022-8f31a6c2-backend-private"
+  ],
+  "network": {
+    "name": "tfm-qa-static-proxy-20261022-8f31a6c2-net",
+    "internal": true,
+    "only_these_three": true,
+    "aliases": {
+      "frontend": "frontend",
+      "local": "backend",
+      "private": "backend-private"
+    }
+  },
+  "ports": {
+    "published_only": "127.0.0.1:15178 -> frontend5173",
+    "observation": "Get-NetTCPConnection found no listener at15178 during preparation; not reserved, revalidate before up",
+    "private_listener": "frontend5174 reached ONLY by own local stub probe across own network; no second host port",
+    "no_other_ports": true
+  },
+  "mounts": [
+    {
+      "source": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/upstream.py",
+      "target": "/qa/upstream.py",
+      "containers": [
+        "backend",
+        "backend-private"
+      ],
+      "read_only": true
+    },
+    {
+      "source": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/static_proxy_scenarios.py",
+      "target": "/qa/static_proxy_scenarios.py",
+      "containers": [
+        "backend"
+      ],
+      "read_only": true
+    }
+  ],
+  "constraints": [
+    "No PG/Redis/SMTP/accounts/secrets; no Django import/startup",
+    "Same frozen BE image overrides ENTRYPOINT to python -B and only stdlib stub",
+    "No image builds/pulls; no real environment files or shared network/volumes",
+    "Readonly rootfs, /tmp tmpfs only; caps dropped; no-new-privileges",
+    "FE uses unchanged candidate config/entrypoint/content, private allowlist hostname qa-private.test",
+    "Both stubs UID10001, image default healthchecks disabled to prevent Django probes",
+    "Each service configured128MiB/cpu0.25/pids32: these are configured caps, not measured RAM/16GB certification",
+    "All task files and stdout reports on E; only explicit own script files mountedRO",
+    "QA14 remain off; preview15177 and all persistent apps untouched"
+  ],
+  "test_selection": {
+    "framework": "Existing Python stdlib unittest, seven HTTP transport methods; not a new runner",
+    "run_from": "Own local stub container /qa",
+    "command": [
+      "docker",
+      "exec",
+      "tfm-qa-static-proxy-20261022-8f31a6c2-backend",
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "static_proxy_scenarios.StaticProxyTransport",
+      "-v"
+    ],
+    "outer_deadline_seconds": 90,
+    "per_request_timeout_seconds": 3,
+    "sse_first_frame_timeout_seconds": 2,
+    "stub_release_deadline_seconds": 5,
+    "case_count": 7,
+    "cases": [
+      {
+        "id": "SP01",
+        "method": "test_static_html_schema_docs_and_api_no_store",
+        "checks": "Both listeners: HTML/deep routes/docs/health and upstream API schema/docs/echo200 no-store"
+      },
+      {
+        "id": "SP02",
+        "method": "test_hashed_asset_immutable_but_asset_404_not_immutable_or_spa",
+        "checks": "Real hashed JS200 immutable; absent asset404 lacks immutable/year cache and does not become SPA200"
+      },
+      {
+        "id": "SP03",
+        "method": "test_two_listeners_preserve_original_host_cookies_csrf_and_transport_headers",
+        "checks": "5173->local and5174->private, original Host incl port, supplied Origin/Referer/XForwardedHost/Proto, dummy cookie+CSRF, body hash, response HttpOnly/Secure attributes preserved; synthetic403 pass-through"
+      },
+      {
+        "id": "SP04",
+        "method": "test_413_body_reaches_upstream_and_retry_headers_pass_through",
+        "checks": "2MiB+17 body reaches intended stub, upstream413+hash/header proves it;429RetryAfter9 and503RetryAfter7 unchanged"
+      },
+      {
+        "id": "SP05",
+        "method": "test_post_error_and_disconnection_have_one_upstream_attempt",
+        "checks": "503 and drop-after-consumption/NGINX502 each counted exactlyonce; every API error no-store; no client retry"
+      },
+      {
+        "id": "SP06",
+        "method": "test_sse_first_frame_arrives_before_explicit_release_and_denial_passes",
+        "checks": "Both listeners: first SSE frame must reach client before explicit local control release allows second; no timing-SLA claim, buffering would timeout; permission403 JSON/no-store unchanged"
+      },
+      {
+        "id": "SP07",
+        "method": "test_no_vite_hmr_or_unknown_host_proxy",
+        "checks": "HTML lacks dev imports; Vite/react-refresh paths do not serve devJS or101; unknown Host closed before proxy"
+      }
+    ]
+  },
+  "commands_for_Root_after_approval": [
+    "Revalidate no15178listener and no existing project/container/network names; verify exact source/script/compose hashes and local image IDs. Abort on conflict, no alternate ports or environment.",
+    "docker compose --project-directory E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2 --env-file E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/empty.env -f E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/compose.json -p tfm-qa-static-proxy-20261022-8f31a6c2 config --quiet",
+    "Root opens existing QA mutex; one experiment only. Snapshot names/labels/imageIDs/mounts for these3. No source edits during run.",
+    "docker compose --project-directory E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2 --env-file E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/empty.env -f E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/compose.json -p tfm-qa-static-proxy-20261022-8f31a6c2 up --detach --no-build --pull never",
+    "Bounded readiness: at most20 GET attempts total, interval250ms, timeout1s, only own /__health at127.0.0.1:15178. Then record actual status/content. No mutations.",
+    "docker exec tfm-qa-static-proxy-20261022-8f31a6c2-backend python -B -m unittest static_proxy_scenarios.StaticProxyTransport -v",
+    "Capture stdout/exit/test count/no-skips and both listener results; source/script hashes before/after; exact images and network/mount attestation. Preserve any real failure, no retry/rebuild to erase it.",
+    "Cleanup only after verifying all owned container project/role/image labels and this network endpoints exactlymatch reviewed3. Same compose command down (no --volumes, --rmi, --remove-orphans). Never enumerate or stop other projects. Preserve all artifacts on E, including failures; release mutex."
+  ],
+  "source_review_flags": [
+    {
+      "route": "/__health",
+      "finding": "Exact location has no Cache-Control directive in current source; SP01 will check HTML no-store rather than assume it."
+    },
+    {
+      "route": "NGINX-generated API502",
+      "finding": "Proxy include currently relies on upstream Cache-Control; a generated502 may lack no-store. SP05 remains strict per requested API policy."
+    }
+  ],
+  "limits": [
+    "No tests have been run against candidate yet; source review flags are not runtime observations",
+    "Dummy stub CSRF/auth denial checks validate TRANSPORT only, not Django authorization/session security",
+    "Supplied https XForwardedProto and Secure dummy cookie do not certify real TLS/Caddy/origin trust",
+    "No production proxy mutation, no quota counters, no database/worker/migration or real SMTP",
+    "No repetition of UI/Vitest campaign or certification of host16GB; resource before/after is a separate Root task"
+  ],
+  "outputs": {
+    "directory": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/results",
+    "planned": [
+      "source-and-script-hashes.json",
+      "compose-effective.txt",
+      "container-network-mounts.json",
+      "loopback-http.json",
+      "unittest-output.txt",
+      "execution.json",
+      "cleanup.json"
+    ]
+  }
+}

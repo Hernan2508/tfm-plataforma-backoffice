@@ -1,0 +1,317 @@
+.home-page .home-overview {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  padding: 30px 34px;
+  min-height: 250px;
+  overflow: hidden;
+  background: linear-gradient(115deg, #123653 5%, #175777 65%, #217c94);
+  border: 1px solid #ffffff24;
+  border-radius: 22px;
+}
+.home-overview-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+.home-overview-kicker {
+  display: block;
+  color: #a6dce7;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  margin-bottom: 12px;
+}
+.home-overview .home-greeting {
+  display: block;
+  font-size: clamp(23px, 2.3vw, 30px);
+  line-height: 1.3;
+  max-width: 650px;
+}
+.home-overview-copy > p {
+  margin: 12px 0 0;
+  line-height: 1.7;
+  max-width: 540px;
+}
+.home-overview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.home-overview-actions > a {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  text-decoration: none;
+  font-size: 13px;
+  border: 1px solid #ffffff50;
+}
+.home-overview-actions > .home-overview-primary {
+  background: #fff;
+  color: #124567;
+  border-color: #fff;
+}
+.home-overview-actions > .home-overview-primary:hover {
+  background: #e3f3f8;
+}
+.home-overview-actions > .home-overview-secondary {
+  background: #ffffff0c;
+  color: #fff;
+}
+.home-overview-actions > .home-overview-secondary:hover {
+  background: #ffffff24;
+}
+.home-overview-actions > a:focus-visible {
+  outline: 3px solid #8ce8f4;
+  outline-offset: 3px;
+}
+.home-overview-actions:empty {
+  display: none;
+}
+.home-overview-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: #c3e2ed;
+  font-size: 11px;
+}
+.home-overview-note > svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+.home-overview-art {
+  position: relative;
+  width: 300px;
+  height: 240px;
+  pointer-events: none;
+}
+.home-art-halo {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  top: 18px;
+  left: 50px;
+  border-radius: 50%;
+  border: 1px solid #93dbef33;
+  background: #c3f0ff0c;
+}
+.home-art-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #8cdae7;
+}
+.home-art-table,
+.home-art-document {
+  position: absolute;
+  background: #f4fbff;
+  border: 1px solid #c0e0eb;
+  box-shadow: 0 12px 28px #051d352e;
+}
+.home-art-table {
+  left: 4px;
+  top: 32px;
+  width: 132px;
+  padding: 12px;
+  border-radius: 14px;
+  transform: rotate(-7deg);
+}
+.home-art-card-top {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding-bottom: 10px;
+  color: #1976a0;
+}
+.home-art-card-top > svg {
+  width: 19px;
+  height: 19px;
+}
+.home-art-card-top > i {
+  height: 5px;
+  width: 55px;
+  border-radius: 4px;
+  background: #b7d4e3;
+}
+.home-art-cells {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.home-art-cells > i {
+  height: 14px;
+  background: #d7e9f2;
+  border-radius: 3px;
+}
+.home-art-cells > :nth-child(3n + 1) {
+  background: #84cdd7;
+}
+.home-art-document {
+  width: 88px;
+  height: 112px;
+  right: 8px;
+  top: 90px;
+  border-radius: 13px;
+  padding: 14px;
+  transform: rotate(9deg);
+  color: #1976a0;
+}
+.home-art-document > svg {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 12px;
+}
+.home-art-document > i {
+  display: block;
+  height: 5px;
+  margin-top: 7px;
+  background: #c4dce8;
+  border-radius: 3px;
+}
+.home-art-document > i:last-child {
+  width: 65%;
+}
+.home-art-brand {
+  position: absolute;
+  left: 116px;
+  top: 91px;
+  width: 86px;
+  height: 86px;
+  padding: 12px;
+  border-radius: 24px;
+  background: #ffffff1c;
+  border: 1px solid #c5efff55;
+  box-shadow: 0 8px 28px #082c4824;
+}
+.home-art-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-art-check {
+  position: absolute;
+  left: 80px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  color: #d9fff5;
+  background: #187b7c;
+  border: 1px solid #8ce2cd;
+  border-radius: 13px;
+}
+.home-art-check > svg {
+  width: 22px;
+  height: 22px;
+}
+.home-page .home-totals > div {
+  padding: 18px;
+  border-radius: 16px;
+  border-top: 3px solid var(--border-strong);
+}
+.home-page .home-totals dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.home-total-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--link);
+  border-radius: 10px;
+}
+.home-total-icon > svg {
+  width: 17px;
+  height: 17px;
+}
+.home-page .home-totals dd {
+  font-size: 30px;
+  margin-top: 12px;
+}
+.home-page .home-pending,
+.home-page .home-attention {
+  margin-top: 20px;
+}
+@container home (max-width: 800px) {
+  .home-page .home-overview {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    padding: 26px;
+    gap: 12px;
+  }
+  .home-overview-art {
+    width: 220px;
+    transform: scale(0.76);
+    transform-origin: center;
+    margin-left: -20px;
+  }
+}
+@container home (max-width: 580px) {
+  .home-page .home-overview {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+    gap: 4px;
+  }
+  .home-overview-art {
+    order: -1;
+    justify-self: center;
+    width: 300px;
+    height: 240px;
+    transform: scale(0.55);
+    transform-origin: top center;
+    margin: 0 0 -105px;
+  }
+  .home-overview-kicker {
+    font-size: 9px;
+  }
+  .home-overview-actions {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .home-overview-actions > a {
+    justify-content: center;
+    width: 100%;
+  }
+  .home-overview-note {
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+  .home-page .home-totals > div {
+    padding: 14px;
+  }
+  .home-page .home-totals dt {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+@keyframes home-art-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell:not([data-interface-motion="reduced"]) .home-art-table {
+    animation: home-art-drift 1800ms ease-in-out 2;
+  }
+  .app-shell:not([data-interface-motion="reduced"]) .home-art-document {
+    animation: home-art-drift 2000ms 180ms ease-in-out 2;
+  }
+  .app-shell:not([data-interface-motion="reduced"]) .home-art-brand {
+    animation: home-art-drift 2100ms 100ms ease-in-out 2;
+  }
+}

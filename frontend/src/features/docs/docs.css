@@ -1,0 +1,47 @@
+.docs-layout {
+  display: block;
+  min-height: 0;
+}
+.docs-layout main {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.api-docs {
+  min-width: 0;
+}
+.docs-guidance {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+}
+.docs-guidance p {
+  max-width: 780px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.docs-guidance button {
+  flex-shrink: 0;
+}
+.swagger-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  display: block;
+}
+@media (max-width: 760px) {
+  .docs-guidance {
+    display: block;
+    padding: 18px;
+  }
+  .docs-guidance button {
+    margin-top: 14px;
+  }
+}

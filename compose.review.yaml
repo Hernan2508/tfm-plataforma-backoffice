@@ -1,0 +1,38 @@
+# Revisión independiente: usar siempre con compose.yaml y -p tfm-review.
+services:
+  backend:
+    image: tfm-review-backend:local
+    environment:
+      PUBLIC_BASE_URL: http://localhost:25173
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:25173,http://127.0.0.1:25173
+      RATE_LIMIT_NAMESPACE: tfm:review
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - review_files:/var/lib/tfm/maestras
+  mail-worker:
+    image: tfm-review-backend:local
+    environment:
+      PUBLIC_BASE_URL: http://localhost:25173
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:25173,http://127.0.0.1:25173
+      RATE_LIMIT_NAMESPACE: tfm:review
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - review_files:/var/lib/tfm/maestras
+  platform-worker:
+    image: tfm-review-backend:local
+    environment:
+      PUBLIC_BASE_URL: http://localhost:25173
+      DJANGO_CSRF_TRUSTED_ORIGINS: http://localhost:25173,http://127.0.0.1:25173
+      RATE_LIMIT_NAMESPACE: tfm:review
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - review_files:/var/lib/tfm/maestras
+  frontend:
+    image: tfm-review-frontend:local
+    ports: !override
+      - "127.0.0.1:25173:5173"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:28025:8025"
+volumes:
+  review_files:

@@ -1,0 +1,86 @@
+button,
+input,
+select {
+  font: inherit;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.9rem 0;
+}
+.field > label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+input,
+select {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  min-height: 43px;
+  padding: 0.6rem 0.75rem;
+}
+input:focus,
+select:focus {
+  border-color: var(--link);
+}
+.field small {
+  font-size: 0.76rem;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: start;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+.check input {
+  width: 18px;
+  min-height: 18px;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+.field-error {
+  color: var(--error-text);
+  font-size: 0.85rem;
+}
+.input-wrapper {
+  position: relative;
+}
+.input-wrapper:has(.password-toggle) input {
+  padding-right: 5.5rem;
+}
+.password-toggle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 4px;
+  background: transparent;
+  border: 0;
+  color: var(--color-brand);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.5rem;
+}
+.password-toggle:hover {
+  background: var(--surface-soft);
+}
+.form-submit-with-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.form-submit-with-icon > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

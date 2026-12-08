@@ -1,0 +1,178 @@
+.access-request-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.access-request-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+}
+.access-request-tabs button[aria-selected="true"] {
+  background: var(--button);
+  color: white;
+  border-color: var(--button);
+}
+.access-request-count {
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+.access-request-list-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 320px) max-content;
+  gap: 12px;
+  align-items: end;
+}
+.access-request-list-controls > .field {
+  margin: 0;
+}
+.access-request-list-controls > button {
+  height: 44px;
+}
+.access-requests-table td {
+  vertical-align: top;
+}
+.access-requests-table small,
+.access-request-email {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.access-requests-table button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.access-request-modal {
+  width: min(1000px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+}
+.access-request-modal .modal-header h2 {
+  min-width: 0;
+  font-size: 20px;
+}
+.access-request-modal .modal-header h2 svg {
+  flex-shrink: 0;
+}
+.access-request-modal .modal-body {
+  padding-top: 16px;
+  overflow-wrap: anywhere;
+}
+.access-request-modal .modal-close-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.access-request-modal .access-request-person dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.access-request-modal dt {
+  font-weight: 600;
+}
+.access-request-modal dd {
+  margin: 4px 0 0;
+}
+.access-request-modal .access-request-reason {
+  white-space: pre-wrap;
+}
+.access-request-decision > fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.access-request-modal textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+}
+.access-request-decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.access-request-decision-actions button,
+.access-request-refresh {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.access-request-decision-actions .access-request-approve {
+  background: var(--button);
+  border: 1px solid var(--button);
+  color: white;
+}
+.access-request-decision .check {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  .access-request-list-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .access-request-tabs > button {
+    flex: 1 1 130px;
+  }
+  .access-request-modal .access-request-person dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .access-request-decision-actions button {
+    flex: 1 1 180px;
+  }
+  .access-request-modal .modal-body {
+    padding-inline: 12px;
+  }
+  .access-request-modal .modal-header {
+    padding: 12px;
+  }
+}
+.request-progress ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+}
+.request-progress li {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.request-progress li[aria-current] {
+  border-color: var(--button);
+}
+.request-progress svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+.request-progress small {
+  display: block;
+  margin-top: 4px;
+}
+@media (max-width: 600px) {
+  .request-progress ol {
+    grid-template-columns: 1fr;
+  }
+}

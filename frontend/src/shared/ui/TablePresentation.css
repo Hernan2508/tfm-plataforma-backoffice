@@ -1,0 +1,219 @@
+.presentation-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.presentation-table th {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.5;
+  background: var(--surface-soft);
+}
+.presentation-table td {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.presentation-table :is(th, td) {
+  padding: 12px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+}
+.presentation-table tbody tr:hover > td {
+  background: var(--surface-hover);
+}
+.presentation-table tbody tr[aria-selected="true"] > td,
+.presentation-table tbody tr[aria-selected="true"]:hover > td {
+  background: var(--surface-active);
+}
+.presentation-table tbody tr:focus-within > td {
+  box-shadow: inset 0 -2px var(--focus);
+}
+.table-scroll table.presentation-table.responsive-table td[hidden] {
+  display: none;
+}
+.presentation-column-header {
+  position: relative;
+  padding-right: 36px !important;
+}
+.presentation-column-resize {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 24px;
+  border-right: 2px solid var(--border-strong);
+  cursor: col-resize;
+  touch-action: none;
+}
+.presentation-column-resize:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.presentation-column-picker {
+  padding: 10px 12px;
+  margin-block: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.presentation-column-picker summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.presentation-column-picker svg {
+  width: 18px;
+  height: 18px;
+}
+.presentation-column-picker label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline-end: 16px;
+  font-size: 13px;
+}
+.presentation-column-picker input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+}
+.presentation-column-picker p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.presentation-skeleton {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.presentation-skeleton table {
+  min-width: 700px;
+  width: 100%;
+}
+.presentation-skeleton td {
+  height: 48px;
+}
+.presentation-skeleton td span {
+  display: block;
+  width: 75%;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--border);
+  opacity: 0.65;
+}
+.presentation-filters {
+  margin-block: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.presentation-filters > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+.presentation-filters > summary svg {
+  width: 18px;
+  height: 18px;
+}
+.presentation-filters > .filter-panel-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin: 8px 0;
+}
+.saved-searches {
+  margin-block: 12px;
+  font-size: 13px;
+}
+.saved-searches summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.saved-searches svg {
+  width: 18px;
+  height: 18px;
+}
+.saved-searches label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 12px;
+}
+.saved-searches input {
+  max-width: 280px;
+  min-height: 44px;
+}
+.saved-searches button {
+  min-height: 44px;
+}
+.saved-searches ul {
+  list-style: none;
+  padding: 0;
+}
+.saved-searches li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.saved-searches li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.saved-searches p {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .presentation-column-resize {
+    width: 44px;
+  }
+  .presentation-column-header {
+    padding-right: 48px !important;
+  }
+}
+.presentation-skeleton-layout {
+  height: 100%;
+}
+.presentation-skeleton-controls {
+  height: 155px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 8px 12px;
+}
+.presentation-skeleton-controls span {
+  display: block;
+  height: 26px;
+  width: 180px;
+  max-width: 75%;
+  background: var(--border);
+  border-radius: 6px;
+  opacity: 0.65;
+}
+.presentation-skeleton-layout:has(.presentation-skeleton-controls)
+  .presentation-skeleton {
+  height: calc(100% - 155px);
+}
+.table-scroll table.presentation-table th.presentation-column-header {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.table-scroll table.presentation-table td time {
+  white-space: normal;
+  overflow-wrap: normal;
+}

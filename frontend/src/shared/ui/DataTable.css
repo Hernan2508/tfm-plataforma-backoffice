@@ -1,0 +1,38 @@
+@media (max-width: 800px) {
+  .table-scroll table.responsive-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .table-scroll table.responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table-scroll table.responsive-table tbody {
+    display: grid;
+    gap: 16px;
+  }
+  .table-scroll table.responsive-table tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    background: var(--surface);
+  }
+  .table-scroll table.responsive-table td {
+    display: grid;
+    grid-template-columns: minmax(75px, 0.6fr) minmax(0, 1.4fr);
+    gap: 12px;
+    padding: 8px 4px;
+    border: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .table-scroll table.responsive-table td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+}

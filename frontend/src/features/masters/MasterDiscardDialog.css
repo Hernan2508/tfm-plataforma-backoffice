@@ -1,0 +1,153 @@
+.modal.master-discard-dialog {
+  --discard-dialog-padding: clamp(1rem, 4vw, 1.5rem);
+  width: min(32rem, calc(100% - 1rem));
+  max-width: calc(100% - 1rem);
+  height: fit-content;
+  min-height: 0;
+  max-height: calc(100svh - 1rem);
+}
+
+.master-discard-dialog > .modal-surface {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  max-height: calc(100svh - 1rem - 2px);
+}
+
+.master-discard-dialog .modal-header {
+  padding: 0.75rem var(--discard-dialog-padding);
+}
+
+.master-discard-dialog .modal-header h2 {
+  gap: 0.625rem;
+  line-height: 1.3;
+}
+
+.master-discard-dialog .modal-header h2 svg {
+  color: var(--error-text);
+}
+
+.master-discard-dialog .modal-body {
+  flex: 0 1 auto;
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  padding: 1rem var(--discard-dialog-padding);
+  scrollbar-gutter: auto;
+}
+
+.master-discard-dialog .modal-body > p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.master-discard-target {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface-soft);
+  overflow-wrap: anywhere;
+}
+
+.master-discard-target svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--link);
+}
+
+.master-discard-target > div {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.master-discard-target span {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.master-discard-dialog form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.master-discard-dialog input {
+  width: 100%;
+  min-height: 44px;
+}
+
+.master-discard-dialog textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  max-height: 10rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.master-discard-dialog textarea:focus {
+  border-color: var(--link);
+}
+
+.master-discard-dialog .master-discard-hint {
+  margin: 0 0 0.375rem;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.master-discard-dialog .notice {
+  margin: 0.25rem 0 0;
+}
+
+.master-discard-dialog .modal-footer {
+  flex: 0 0 auto;
+  padding: 0.75rem var(--discard-dialog-padding);
+}
+
+.master-discard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.modal.master-discard-dialog .modal-close-button,
+.modal.master-discard-dialog .modal-footer .secondary {
+  min-height: 44px;
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.modal.master-discard-dialog .modal-close-button {
+  min-width: 44px;
+}
+
+.modal.master-discard-dialog .modal-close-button:hover:not(:disabled),
+.modal.master-discard-dialog .modal-footer .secondary:hover:not(:disabled) {
+  background: var(--surface-active);
+  border-color: var(--border-strong);
+}
+
+.master-discard-actions .master-discard-submit,
+button.master-discard-trigger {
+  min-height: 44px;
+  background: #a6273c;
+  border-color: #a6273c;
+  color: #fff;
+}
+
+.master-discard-actions .master-discard-submit:hover:not(:disabled),
+button.master-discard-trigger:hover:not(:disabled) {
+  background: #861c30;
+  border-color: #861c30;
+}

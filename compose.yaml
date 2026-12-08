@@ -1,0 +1,297 @@
+name: tfm-inc001-local
+
+# Entorno local sintético: infraestructura y aplicación bajo perfil application.
+services:
+  backend:
+    profiles: [application]
+    image: tfm-inc001-local-backend:local
+    build:
+      context: ./backend
+      target: runtime
+      labels:
+        io.tfm.source-fingerprint: ${INC001_SOURCE_FINGERPRINT:-unrecorded}
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Ejecutar scripts/init-local.ps1}
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-true}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:15173,http://127.0.0.1:15173}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecutar scripts/init-local.ps1}
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: tfm_local
+      DATABASE_USER: tfm_local
+      # API capacity: 2 gthread workers x8 threads; SSE defaults disabled.
+      GUNICORN_CMD_ARGS: "--worker-class gthread --workers 2 --threads 8"
+      NOTIFICATIONS_SSE_ENABLED: ${NOTIFICATIONS_SSE_ENABLED:-false}
+      METADATA_CACHE_ENABLED: ${METADATA_CACHE_ENABLED:-false}
+      NOTIFICATIONS_SSE_PROCESS_LIMIT: "2"
+      NOTIFICATIONS_SSE_GLOBAL_LIMIT: "4"
+      OPS_WORKER_STALE_SECONDS: ${OPS_WORKER_STALE_SECONDS:-60}
+      OPS_BACKLOG_SECONDS: ${OPS_BACKLOG_SECONDS:-60}
+      OPS_RECENT_FAILURE_SECONDS: ${OPS_RECENT_FAILURE_SECONDS:-900}
+      OPS_DISK_MIN_FREE_BYTES: ${OPS_DISK_MIN_FREE_BYTES:-0}
+      OPS_MEMORY_MAX_PERCENT: ${OPS_MEMORY_MAX_PERCENT:-0}
+      # Solicitudes sin cuenta: límites propios; no cambian cuotas de autenticación.
+      ACCESS_REQUEST_TTL_SECONDS: ${ACCESS_REQUEST_TTL_SECONDS:-1800}
+      ACCESS_REQUEST_WINDOW_SECONDS: ${ACCESS_REQUEST_WINDOW_SECONDS:-86400}
+      ACCESS_REQUEST_COOLDOWN_SECONDS: ${ACCESS_REQUEST_COOLDOWN_SECONDS:-60}
+      ACCESS_REQUEST_EMAIL_LIMIT: ${ACCESS_REQUEST_EMAIL_LIMIT:-3}
+      ACCESS_REQUEST_EMAIL_WINDOW: ${ACCESS_REQUEST_EMAIL_WINDOW:-3600}
+      ACCESS_REQUEST_ORIGIN_LIMIT: ${ACCESS_REQUEST_ORIGIN_LIMIT:-5}
+      ACCESS_REQUEST_ORIGIN_WINDOW: ${ACCESS_REQUEST_ORIGIN_WINDOW:-900}
+      ACCESS_REQUEST_GLOBAL_LIMIT: ${ACCESS_REQUEST_GLOBAL_LIMIT:-100}
+      ACCESS_REQUEST_GLOBAL_WINDOW: ${ACCESS_REQUEST_GLOBAL_WINDOW:-900}
+      ACCESS_REQUEST_UNVERIFIED_CAPACITY: ${ACCESS_REQUEST_UNVERIFIED_CAPACITY:-1000}
+      ACCESS_REQUEST_MAIL_CAPACITY: ${ACCESS_REQUEST_MAIL_CAPACITY:-200}
+      ACCESS_REQUEST_CONFIRM_LIMIT: ${ACCESS_REQUEST_CONFIRM_LIMIT:-20}
+      ACCESS_REQUEST_CONFIRM_WINDOW: ${ACCESS_REQUEST_CONFIRM_WINDOW:-900}
+      REDIS_URL: redis://redis:6379/0
+      RATE_LIMIT_NAMESPACE: ${RATE_LIMIT_NAMESPACE:-tfm:demo}
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      EMAIL_USE_TLS: "false"
+      EMAIL_USE_SSL: "false"
+      DEFAULT_FROM_EMAIL: no-reply@tfm.test
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:15173}
+      ACCESS_MAIL_MODE: capture
+      ACCESS_MAIL_LINK_ORIGIN: ""
+      ACCESS_MAIL_WORKER: "false"
+      ACCESS_GMAIL_SENDER: ""
+      ACCESS_POLICY_PATH: /app/contracts/local-access-policy.json
+      OPENAPI_PATH: /app/contracts/access.openapi.json
+      MAESTRAS_PRIVATE_ROOT: /var/lib/tfm/maestras
+      MAESTRAS_SOURCE_ROOT: ""
+    volumes:
+      - ./contracts:/app/contracts:ro
+      - type: bind
+        source: ${MAESTRAS_PRIVATE_DEMO_PATH:-E:/Maestria/TFM/.local-runtime/maestras/demo}
+        target: /var/lib/tfm/maestras
+    networks: [local]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          CMD,
+          python,
+          -c,
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=4)",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 12
+    restart: "no"
+
+  mail-worker:
+    extends:
+      service: backend
+    command: [python, manage.py, mail_worker, --poll-seconds, "1"]
+    environment:
+      ACCESS_MAIL_WORKER: "true"
+    healthcheck:
+      test: [CMD, python, -m, operations.worker_probe, --role, mail, --json]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  platform-worker:
+    extends:
+      service: backend
+    # Reuse the exact Backend image; never build a second worker image.
+    build: !reset null
+    command: [python, manage.py, platform_worker, --poll-seconds, "1"]
+    environment:
+      ACCESS_MAIL_MODE: capture
+      ACCESS_MAIL_WORKER: "false"
+      ACCESS_GMAIL_SENDER: ""
+      ACCESS_MAIL_LINK_ORIGIN: ""
+      NOTIFICATIONS_SSE_ENABLED: "false"
+    secrets: !reset []
+    networks: !override [local]
+    depends_on: !override
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    # Jobs heartbeat probes this process; signals is also reported by ops_status.
+    # API readiness deliberately does not depend on any worker heartbeat.
+    healthcheck:
+      test: [CMD, python, -m, operations.worker_probe, --role, jobs, --json]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+  frontend:
+    profiles: [application]
+    image: tfm-inc001-local-frontend:local
+    build:
+      context: ./frontend
+      target: runtime
+      args:
+        INC001_SOURCE_FINGERPRINT: ${INC001_SOURCE_FINGERPRINT:-unrecorded}
+      labels:
+        io.tfm.source-fingerprint: ${INC001_SOURCE_FINGERPRINT:-unrecorded}
+    ports:
+      - "127.0.0.1:15173:5173"
+    environment:
+      TFM_PRIVATE_HOST: ${TFM_PRIVATE_HOST:-}
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=64m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    networks: [local, ui]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:5173/__health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 12
+    restart: "no"
+
+  backend-quality:
+    extends:
+      service: backend
+    profiles: [quality]
+    image: tfm-inc001-backend-quality:local
+    build:
+      context: ./backend
+      target: quality
+    environment:
+      DATABASE_TEST_NAME: test_tfm_integration_quality
+      RATE_LIMIT_NAMESPACE: tfm:integration-quality
+      MAESTRAS_PRIVATE_ROOT: /var/lib/tfm/maestras-qa
+      MAESTRAS_SOURCE_ROOT: ""
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - type: bind
+        source: ${MAESTRAS_PRIVATE_QA_PATH:-E:/Maestria/TFM/.local-runtime/maestras/qa}
+        target: /var/lib/tfm/maestras-qa
+    command: [python, tools/quality.py]
+    healthcheck:
+      disable: true
+
+  frontend-quality:
+    extends:
+      service: frontend
+    profiles: [quality]
+    image: tfm-inc001-frontend-quality:local
+    build:
+      context: ./frontend
+      target: quality
+    read_only: false
+    ports: !reset []
+    volumes:
+      - ./contracts:/contracts:ro
+    command: [npm, run, quality]
+    healthcheck:
+      disable: true
+
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24}
+    environment:
+      POSTGRES_DB: tfm_local
+      POSTGRES_USER: tfm_local
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecutar scripts/init-local.ps1}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [local]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U tfm_local -d tfm_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: "no"
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.4-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499}
+    command:
+      [
+        redis-server,
+        --appendonly,
+        "yes",
+        --maxmemory,
+        "${REDIS_LIMITS_MAXMEMORY:-128mb}",
+        --maxmemory-policy,
+        noeviction,
+      ]
+    volumes:
+      - redis_data:/data
+    networks: [local]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: "no"
+
+  redis-cache:
+    profiles: [cache]
+    image: ${REDIS_IMAGE:-redis:7.4-alpine@sha256:858f009f9709ce576febc734aa78b8f6d624b82571f9ddb6bda4377c833b3499}
+    command:
+      [
+        redis-server,
+        --appendonly,
+        "no",
+        --save,
+        "",
+        --maxmemory,
+        "${REDIS_CACHE_MAXMEMORY:-64mb}",
+        --maxmemory-policy,
+        allkeys-lru,
+      ]
+    tmpfs: [/data]
+    networks: [local]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: "no"
+
+  mailpit:
+    image: ${MAILPIT_IMAGE:-axllent/mailpit:v1.31.4@sha256:b68349e3a014b90c5610bfb26b2ae36f3892d7b8cf25ee140c6c71c98d2fcf48}
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_MESSAGES: "0"
+      MP_DISABLE_VERSION_CHECK: "true"
+      MP_SMTP_ALLOWED_RECIPIENTS: '@[A-Za-z0-9.-]+\.test$$'
+      MP_SMTP_DISABLE_RDNS: "true"
+      MP_BLOCK_REMOTE_CSS_AND_FONTS: "true"
+    volumes:
+      - mailpit_data:/data
+    ports:
+      - "127.0.0.1:18025:8025"
+    networks: [local, ui]
+    healthcheck:
+      test: [CMD, /mailpit, readyz]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: "no"
+
+networks:
+  local:
+    internal: true
+  # Docker Desktop no publica puertos sobre una red exclusivamente interna.
+  # Frontend y Mailpit publican aquí solo en localhost; SMTP no tiene relé/reenvío.
+  ui:
+    driver: bridge
+volumes:
+  postgres_data:
+  redis_data:
+  mailpit_data:

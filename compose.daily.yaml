@@ -1,0 +1,18 @@
+# Opt-in after reviewed static deployment; never applies to QA/acceptance.
+services:
+  frontend:
+    profiles: !override [daily]
+    ports: !override
+      - "127.0.0.1:15173:5173"
+      - "127.0.0.1:15175:5174"
+    depends_on: !override
+      backend:
+        condition: service_healthy
+      backend-private:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:5173/__health && wget -q -O /dev/null http://127.0.0.1:5174/__health
+  frontend-private:
+    profiles: !override [legacy-frontend]

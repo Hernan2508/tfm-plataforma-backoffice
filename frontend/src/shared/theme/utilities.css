@@ -1,0 +1,10 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) prefix(tw) source(none);
+@source '../../features/auth';
+
+@theme {
+  --color-access-ink: var(--text);
+  --color-access-brand: var(--button);
+  --color-access-muted: var(--text-muted);
+}

@@ -1,0 +1,34 @@
+# Overrides exclusivos del proyecto tfm-inc001-acceptance (datos sintéticos).
+services:
+  backend:
+    environment:
+      NOTIFICATIONS_SSE_ENABLED: "true"
+      METADATA_CACHE_ENABLED: "false"
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - type: bind
+        source: ${MAESTRAS_PRIVATE_ACCEPTANCE_PATH:-E:/Maestria/TFM/.local-runtime/maestras/acceptance}
+        target: /var/lib/tfm/maestras
+  mail-worker:
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - type: bind
+        source: ${MAESTRAS_PRIVATE_ACCEPTANCE_PATH:-E:/Maestria/TFM/.local-runtime/maestras/acceptance}
+        target: /var/lib/tfm/maestras
+  platform-worker:
+    environment:
+      ACCESS_MAIL_MODE: capture
+      ACCESS_MAIL_WORKER: "false"
+      ACCESS_GMAIL_SENDER: ""
+      ACCESS_MAIL_LINK_ORIGIN: ""
+    volumes: !override
+      - ./contracts:/app/contracts:ro
+      - type: bind
+        source: ${MAESTRAS_PRIVATE_ACCEPTANCE_PATH:-E:/Maestria/TFM/.local-runtime/maestras/acceptance}
+        target: /var/lib/tfm/maestras
+  frontend:
+    ports: !override
+      - "127.0.0.1:15174:5173"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:18026:8025"

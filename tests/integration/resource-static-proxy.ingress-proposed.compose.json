@@ -1,0 +1,185 @@
+{
+  "name": "tfm-qa-static-proxy-20261022-8f31a6c2",
+  "services": {
+    "frontend": {
+      "image": "sha256:9aefd456555a776ed9963768ed4e0ca10566bbcbd8032a01f390f3bd49471331",
+      "pull_policy": "never",
+      "container_name": "tfm-qa-static-proxy-20261022-8f31a6c2-frontend",
+      "environment": {
+        "TFM_PRIVATE_HOST": "qa-private.test"
+      },
+      "ports": [
+        {
+          "target": 5173,
+          "published": "15178",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        }
+      ],
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "mem_limit": "128m",
+      "cpus": 0.25,
+      "pids_limit": 32,
+      "healthcheck": {
+        "disable": true
+      },
+      "networks": {
+        "qa": {
+          "aliases": [
+            "frontend"
+          ]
+        }
+      },
+      "labels": {
+        "tfm.qa.scope": "static-proxy-synthetic",
+        "tfm.qa.id": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      }
+    },
+    "backend": {
+      "image": "sha256:4e0b2d3dfc935a44882e7b07b5b82a2cc603d5de8d5cc831ce84e327b6ccbc16",
+      "pull_policy": "never",
+      "container_name": "tfm-qa-static-proxy-20261022-8f31a6c2-backend",
+      "entrypoint": [
+        "python",
+        "-B"
+      ],
+      "command": [
+        "/qa/upstream.py",
+        "--role",
+        "local"
+      ],
+      "working_dir": "/qa",
+      "user": "10001:10001",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "QA_STATIC_PROXY_SCOPE": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=16m"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "mem_limit": "128m",
+      "cpus": 0.25,
+      "pids_limit": 32,
+      "healthcheck": {
+        "disable": true
+      },
+      "networks": {
+        "qa": {
+          "aliases": [
+            "backend"
+          ]
+        }
+      },
+      "labels": {
+        "tfm.qa.scope": "static-proxy-synthetic",
+        "tfm.qa.id": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/upstream.py",
+          "target": "/qa/upstream.py",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        },
+        {
+          "type": "bind",
+          "source": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/static_proxy_scenarios.py",
+          "target": "/qa/static_proxy_scenarios.py",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    },
+    "backend-private": {
+      "image": "sha256:4e0b2d3dfc935a44882e7b07b5b82a2cc603d5de8d5cc831ce84e327b6ccbc16",
+      "pull_policy": "never",
+      "container_name": "tfm-qa-static-proxy-20261022-8f31a6c2-backend-private",
+      "entrypoint": [
+        "python",
+        "-B"
+      ],
+      "command": [
+        "/qa/upstream.py",
+        "--role",
+        "private"
+      ],
+      "working_dir": "/qa",
+      "user": "10001:10001",
+      "environment": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUNBUFFERED": "1",
+        "QA_STATIC_PROXY_SCOPE": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      },
+      "read_only": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=16m"
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "mem_limit": "128m",
+      "cpus": 0.25,
+      "pids_limit": 32,
+      "healthcheck": {
+        "disable": true
+      },
+      "networks": {
+        "qa": {
+          "aliases": [
+            "backend-private"
+          ]
+        }
+      },
+      "labels": {
+        "tfm.qa.scope": "static-proxy-synthetic",
+        "tfm.qa.id": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      },
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "E:/Maestria/TFM/.local-runtime/host/tmp/static-proxy-20261022-8f31a6c2/upstream.py",
+          "target": "/qa/upstream.py",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ]
+    }
+  },
+  "networks": {
+    "qa": {
+      "name": "tfm-qa-static-proxy-20261022-8f31a6c2-net",
+      "internal": false,
+      "labels": {
+        "tfm.qa.scope": "static-proxy-synthetic",
+        "tfm.qa.id": "tfm-qa-static-proxy-20261022-8f31a6c2"
+      }
+    }
+  }
+}

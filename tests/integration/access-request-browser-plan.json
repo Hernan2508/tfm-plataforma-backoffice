@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "status": "executed_functional_passes_with_original_failures_preserved",
+  "execution_authorized": true,
+  "runtime_project": "tfm-platform-qa-63356fc05c24",
+  "qa_url": "http://127.0.0.1:15176",
+  "contract_sha256": "570af772ac9e7507b881de8dcedb8b964a336eaac86a540ffa3364fad13cd1fd",
+  "images": {
+    "backend": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9",
+    "frontend": "sha256:2e6c5fa379187d28ec0d979fff3f82574a421f9536cb5ad0f4c6e8a628369cfd"
+  },
+  "fixture": {
+    "file": "E:/Maestria/TFM/.local-runtime/qa/63356fc05c24/fixtures/platform/accounts.json",
+    "credentials_read_by_tests_only": true,
+    "admin_profile_env": "INC001_ACCESS_REQUEST_ADMIN_PROFILE",
+    "admin_profile_format": "profiles.NAME or team_profiles.NAME; Root selects existing synthetic cohort actor explicitly, no default/guess",
+    "sse_profile": "profiles.empty",
+    "required_before_tests": [
+      "Configured Area codes COM/STC, unique and bound to valid scopes",
+      "Selected existing synthetic admin has current administrator membership and explicit delegable authority for invitation/options and accounts.read assignment in BOTH scopes",
+      "Admin notification preference invitations=true; tests verify and never modify it",
+      "Admin profile ID/email/password already in the existing private fixture; tests never create substitute admins",
+      "No pending/running jobs, notification/mail/recovery queues and AccessRequestMail idle checked by Integration support before stage, without cancelling/resetting"
+    ],
+    "stage_dependency": "Stage complete; authorized synthetic COM/STC preparation passed and actual public-options GET200 verified. Old three areas/user scopes preserved.",
+    "proposed_if_missing": "Root explicitly authorized new synthetic COM/STC scopes/areas. Applied only missing rows in own QA, same existing admin cohort, no relabel/move of old rows.",
+    "adapter": "tests/integration/access_request_browser_fixture.py",
+    "adapter_sha256": "4dd8a3e5461472ee5a62eb2d5d3ed1219c40d287cab74b20efbe78ea37517542",
+    "profile_for_Root_review": "team_profiles.admin",
+    "adapter_preflight_command": "backend/.venv/Scripts/python.exe tests/integration/access_request_browser_fixture.py --admin-profile team_profiles.admin",
+    "adapter_apply_command": "backend/.venv/Scripts/python.exe tests/integration/access_request_browser_fixture.py --admin-profile team_profiles.admin --apply",
+    "adapter_limits": "After Root confirms real readiness/options HTTP. Existing QA lock. No User creation, credential/epoch changes, quota operations or existing role/grant mutation. Only missing administrator memberships, six explicit delegable admin capabilities per canonical area, default notice preferences if absent, and one synthetic fixture audit.",
+    "status": "ready_actual_QA_preparation",
+    "execution_run_id": "f0d6b786-c23e-4431-8ffb-25ac768b030e"
+  },
+  "budgets": {
+    "public_submit_resend": {
+      "total": 3,
+      "origin_maximum": 5,
+      "window_seconds": 900,
+      "by_case": {
+        "AR-B01": 0,
+        "AR-B02": 2,
+        "AR-B03": 1
+      },
+      "detail": "B02 submit+immediate resend; B03 submit. One module counter aborts any fourth attempt; no automatic retry.",
+      "new_applicant_addresses": 2,
+      "authorized_cumulative_after_Root_extension": 5,
+      "actual_cumulative": 5
+    },
+    "confirmation": {
+      "total": 3,
+      "origin_maximum": 20,
+      "window_seconds": 900,
+      "by_case": {
+        "AR-B01": "one invalid explicit POST",
+        "AR-B02": "one valid explicit POST",
+        "AR-B03": "one valid explicit POST"
+      }
+    },
+    "normal_logins": {
+      "total": 3,
+      "by_actor": {
+        "existing_admin": 1,
+        "approved_activated_applicant": 1,
+        "existing_sse_empty": 1
+      },
+      "admin_session": "B02 normal UI login; actual cookies only module RAM reused by B03 with /auth/me200+expectedID and current review authority before each admin context. Missing/invalid cache fails without fallback login.",
+      "applicant_login": "Only after activation204 and proving no automatic session; one normal UI login then real /auth/me identity/roles/capabilities checks.",
+      "limits": "Existing login5/account/900 and30/origin/900 unchanged. No quota reads/resets, no account/IP substitution.",
+      "actual_cumulative_with_failed_run_and_sse": 5
+    }
+  },
+  "assertions": {
+    "AR-B01": [
+      "Login link and real public form",
+      "Desktop and320px actual dark theme/keyboard/no horizontal overflow",
+      "No password field or public submit",
+      "Fragment removed, GET does not consume; explicit invalid POST400; no token in storage/network URL; reload cannot reuse memory token"
+    ],
+    "AR-B02": [
+      "Actual public202 exact {status:accepted}; immediate resend202",
+      "Exactly one verification message in actual isolated Mailpit",
+      "Explicit confirmation204 without creating session",
+      "Actual administrative notice/static target and requests tab/detail",
+      "Both requested areas approved with explicit viewer role; COM accounts.read nondelegable; STC permissions empty",
+      "Real approve200 backend response and actual pending activation projection",
+      "Exactly one additional Mailpit email contains approval and activation link together",
+      "Actual activation204; no auto session",
+      "Normal applicant login200 and real /auth/me: expected ID active, two viewer contexts COM/STC, exactly one selected COM accounts.read grant",
+      "Admin real detail active/acceptance recorded"
+    ],
+    "AR-B03": [
+      "Same actual admin cookies in new context checked by /auth/me200+ID; no second admin login",
+      "Second actual submission/verification",
+      "320px dark real rejection with keyboard",
+      "Backend rejected/accountNULL, directory count0 for applicant, history retained",
+      "Only verification Mailpit message observed; no rejection mail claimed beyond recorded observation"
+    ]
+  },
+  "execution": {
+    "runner": "Existing Playwright config and Root app/evidence/QA lock, no parallel runner",
+    "workers": 1,
+    "retries": 0,
+    "max_failures": 1,
+    "environment": {
+      "INC001_QA_ACCESS_REQUEST": "contract119-approved",
+      "INC001_BASE_URL": "http://127.0.0.1:15176",
+      "INC001_FIXTURES": "E:/Maestria/TFM/.local-runtime/qa/63356fc05c24/fixtures/platform/accounts.json",
+      "INC001_MAIL_REQUIRED": "false",
+      "INC001_MAILPIT_URL": "",
+      "INC001_REQUIRE_READY": "true",
+      "INC001_QA_BACKEND_IMAGE": "sha256:5eb49e718fbf21ab4eda111a9f493701c47b4893a0a5e24fce081e6b682a6df9",
+      "INC001_ACCESS_REQUEST_ADMIN_PROFILE": "team_profiles.admin (must pass adapter/preflight and Root review)"
+    },
+    "ordered_blocks": [
+      {
+        "id": "qa-access-request-public",
+        "tests": 1,
+        "arguments": [
+          "test",
+          "specs/access-request-public.spec.ts",
+          "--project",
+          "desktop",
+          "--workers",
+          "1",
+          "--retries",
+          "0",
+          "--max-failures",
+          "1"
+        ]
+      },
+      {
+        "id": "qa-access-request-lifecycle",
+        "tests": 2,
+        "arguments": [
+          "test",
+          "specs/access-request-lifecycle.spec.ts",
+          "--project",
+          "desktop",
+          "--workers",
+          "1",
+          "--retries",
+          "0",
+          "--max-failures",
+          "1"
+        ],
+        "keep_together": "B02+B03 same process/worker; never split or retry with a reconstructed session"
+      },
+      {
+        "id": "qa-platform-realtime",
+        "tests": 1,
+        "arguments": [
+          "test",
+          "specs/platform-boundaries.spec.ts",
+          "--project",
+          "desktop",
+          "--grep",
+          "Plataforma efimera SSE real fallback changes y revocacion",
+          "--workers",
+          "1",
+          "--retries",
+          "0",
+          "--max-failures",
+          "1"
+        ],
+        "effects": "Only synthetic empty profile notices and own session revoke-all; existing SSE/changes/recovery assertions unchanged"
+      }
+    ],
+    "before_each_block": "Root-authorized stage+source/image verification and existing lock. Unique output/ledger. Stop on failure; preserve result, no automatic retry."
+  },
+  "private_artifacts": {
+    "trace": "off asserted",
+    "video": "off asserted",
+    "automatic_screenshot": "off asserted",
+    "storageState": "B01/B02/B03 config storageState must be undefined; actual admin cookies only RAM; no file outputs. Existing SSE storageState object is passed only in RAM, never a path.",
+    "explicit_screenshots": "Empty public form, approval/rejection modal after fragment removed; no password/token-visible capture",
+    "mailpit": "Read-only Docker adapter verifies exact QA backend image/project/service; accesses mailpit:8025 inside existing network, exact two synthetic recipients only. Bodies and links stay RAM, no host Mailpit port or Gmail.",
+    "safe_attachments": "Only case IDs, synthetic resource IDs, counts and boolean outcomes; no passwords/cookies/tokens/mail bodies."
+  },
+  "current_budget_consumed": {
+    "submit_resend": 0,
+    "confirmation": 0,
+    "normal_logins": 0
+  },
+  "B01_first_execution": {
+    "run_id": "7d69bfa3-8416-40bd-9f25-5db9fbb03c07",
+    "result": "failed",
+    "before_private_or_public_mutations": true,
+    "correction": "Remove competing emulateMedia event, retain actual UI theme selection and strict dark assertion",
+    "rerun_pending": true
+  },
+  "execution_completed": true,
+  "actual_closure": "E:\\Maestria\\TFM\\.local-runtime\\qa\\63356fc05c24\\results\\access-request119-lifecycle-corrected-20261022T041804970Z\\qa-coverage-closure.json",
+  "actual_B02_roles": [
+    "COM:administrator",
+    "STC:viewer"
+  ],
+  "actual_B02_me_effective_grants": 1,
+  "visual_review": {
+    "inspected": [
+      "B01 320px dark form",
+      "B02 approved desktop pending activation",
+      "B03 dark rejection modal"
+    ],
+    "limitation": "B03 screenshot captures transient Cargando state after decision; final backend account-null and rejected-history assertions passed. Do not claim a final detailed rejection-modal visual certification.",
+    "final_rejection_capture": "Unavailable: authorized browser/admin context closed and RAM session cleared at end of B03. Root forbids another login; retain transient screenshot, no final detailed rejection-modal visual claim.",
+    "additional_logins_for_capture": 0
+  }
+}

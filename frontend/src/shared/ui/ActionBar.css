@@ -1,0 +1,19 @@
+.ui-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 16px;
+  min-width: 0;
+}
+.ui-action-bar > :is(button, a) {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .ui-action-bar > :is(button, a) {
+    flex: 1 1 180px;
+  }
+}

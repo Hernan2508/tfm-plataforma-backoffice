@@ -1,0 +1,88 @@
+# Secretos y configuración local. Los ejemplos solo pueden llevar valores ficticios.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Datos operativos y archivos privados: no se versionan en este repositorio.
+data/
+datos/
+inputs/
+uploads/
+exports/
+backups/
+private/
+privado/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.arrow
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.dump
+*.zip
+*.7z
+
+# Documentos originales y adjuntos: los Word vigentes se conservan fuera del repositorio.
+*.docx
+*.docm
+*.pdf
+*.pptx
+*.ris
+~$*
+
+# Registros y temporales.
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.cache
+
+# Entornos y resultados generados, si se incorporan estas herramientas posteriormente.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+test-results/
+playwright-report/
+tests/e2e/.artifacts/
+# Registro técnico local único; no se versiona stdout ni evidencia con secretos.
+/.artifacts/
+/.local-runtime/
+.fixtures/
+**/.fixtures/
+**/.browsers/
+.coverage
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Única excepción de datos: fixtures sintéticos revisados, nunca exportaciones reales.
+!tests/fixtures/sinteticos/**/*.csv
+!tests/fixtures/sinteticos/**/*.tsv
+
+# Archivos locales de revisión y herramientas
+.vite/
+.audit-venv/
+build-evidence/
+.env.review

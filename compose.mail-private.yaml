@@ -1,0 +1,26 @@
+# Opt-in demo: mantener Mailpit para snapshots capture/.test, sin otro worker.
+services:
+  backend:
+    environment:
+      ACCESS_MAIL_MODE: gmail
+      ACCESS_MAIL_LINK_ORIGIN: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+      ACCESS_GMAIL_SENDER: ${ACCESS_GMAIL_SENDER:?Configurar remitente propio}
+  backend-private:
+    environment:
+      ACCESS_MAIL_MODE: gmail
+      ACCESS_MAIL_LINK_ORIGIN: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+      ACCESS_GMAIL_SENDER: ${ACCESS_GMAIL_SENDER:?Configurar remitente propio}
+  mail-worker:
+    environment:
+      ACCESS_MAIL_MODE: gmail
+      ACCESS_MAIL_LINK_ORIGIN: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+      ACCESS_MAIL_WORKER: "true"
+      ACCESS_GMAIL_SENDER: ${ACCESS_GMAIL_SENDER:?Configurar remitente propio}
+      GMAIL_APP_PASSWORD_FILE: /run/secrets/gmail_app_password
+    secrets:
+      - gmail_app_password
+    # Solo el worker obtiene salida SMTP; no publica puertos.
+    networks: !override [local, ui]
+secrets:
+  gmail_app_password:
+    file: ${GMAIL_SECRET_FILE:?Configurar archivo secreto local}

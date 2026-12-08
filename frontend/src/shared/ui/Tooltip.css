@@ -1,0 +1,21 @@
+.workspace-tooltip-anchor {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+.workspace-tooltip {
+  position: fixed;
+  visibility: hidden;
+  z-index: 300;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--text);
+  color: var(--surface);
+  box-shadow: 0 6px 18px #0002;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}

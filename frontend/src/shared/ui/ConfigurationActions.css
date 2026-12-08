@@ -1,0 +1,53 @@
+button.configuration-action,
+button.configuration-action.secondary,
+.configuration-action-form button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  color: #fff;
+  background: var(--configuration-action-color, #285e91);
+  border: 1px solid #285e91;
+  border-radius: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+button.configuration-action[data-tone="edit"] {
+  --configuration-action-color: #9a5200;
+  border-color: #9a5200;
+}
+button.configuration-action[data-tone="neutral"] {
+  --configuration-action-color: #475569;
+  border-color: #475569;
+}
+button.configuration-action.danger {
+  --configuration-action-color: #a61b1b;
+  border-color: #a61b1b;
+}
+button.configuration-action[aria-pressed="true"] {
+  --configuration-action-color: #7755cc;
+  border-color: #7755cc;
+  box-shadow: inset 0 -3px #ffffff80;
+}
+button.configuration-action:hover:not(:disabled),
+.configuration-action-form button[type="submit"]:hover:not(:disabled) {
+  color: #fff;
+  background: var(--configuration-action-color, #285e91);
+  filter: brightness(0.9);
+}
+.configuration-action svg,
+.configuration-action-form button[type="submit"] svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #fff;
+}
+.configuration-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}

@@ -1,0 +1,49 @@
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.breadcrumbs a,
+.breadcrumbs [aria-current] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+}
+.breadcrumbs [aria-current] {
+  font-weight: 600;
+}
+.breadcrumbs svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.breadcrumbs .breadcrumb-separator {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.breadcrumb-separator svg {
+  transform: rotate(-90deg);
+  width: 16px;
+  height: 16px;
+}
+.breadcrumbs a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}

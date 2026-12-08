@@ -1,0 +1,42 @@
+.semantic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+}
+.semantic-badge svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.semantic-badge[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+.semantic-badge[data-tone="warning"] {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+.semantic-badge[data-tone="error"] {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border-color: var(--error-border);
+}
+.semantic-badge[data-tone="neutral"] {
+  background: #f1f2f4;
+  color: #555e68;
+  border-color: #cdd2d8;
+}
+:root[data-theme="dark"] .semantic-badge[data-tone="neutral"] {
+  background: #2b333c;
+  color: #cad1da;
+  border-color: #68727d;
+}

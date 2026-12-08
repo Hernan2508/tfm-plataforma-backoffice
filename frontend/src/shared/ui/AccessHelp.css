@@ -1,0 +1,113 @@
+.access-help {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+.access-help-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--link);
+}
+.access-help-trigger:hover {
+  background: var(--surface-soft);
+}
+.access-help-trigger svg {
+  width: 20px;
+  height: 20px;
+}
+.access-help-tooltip {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: 230px;
+  max-width: 60vw;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 5px 18px #0002;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: left;
+  z-index: 5;
+}
+.access-help:not(.is-open):hover .access-help-tooltip,
+.access-help:not(.is-open):focus-within .access-help-tooltip {
+  display: block;
+}
+.access-help-tooltip.is-floating {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  max-width: none;
+  box-sizing: border-box;
+  overflow: auto;
+  pointer-events: none;
+  z-index: 100;
+}
+.access-help-modal {
+  width: min(640px, calc(100% - 32px));
+  height: min(680px, calc(100svh - 32px));
+}
+.access-help-content {
+  padding-top: 20px;
+}
+.access-help-intro {
+  margin-top: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.access-help-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.access-help-roles > div,
+.access-help-concept {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+.access-help-roles dt,
+.access-help-concept h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+.access-help-content svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--link);
+}
+.access-help-roles dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.access-help-concept + .access-help-concept {
+  margin-top: 12px;
+}
+.access-help-concept p {
+  margin: 0;
+  line-height: 1.6;
+}
+@media (max-width: 600px) {
+  .access-help-roles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

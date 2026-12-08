@@ -1,0 +1,15 @@
+{
+  "name": "tfm-inc001-acceptance",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "list": "playwright test --list",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3"
+  }
+}

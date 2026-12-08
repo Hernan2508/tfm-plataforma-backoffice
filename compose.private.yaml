@@ -1,0 +1,31 @@
+# Solo demo, opt-in desde app.ps1 private-*. No incorpora worker ni infraestructura.
+services:
+  backend-private:
+    extends:
+      file: compose.yaml
+      service: backend
+    profiles: !override [private]
+    build: !reset null
+    environment:
+      ACCESS_PRIVATE_HTTPS_ORIGIN: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+      PUBLIC_BASE_URL: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+      DJANGO_DEBUG: "false"
+      ACCESS_SESSION_DIRECT_IP: "false"
+      DJANGO_ALLOWED_HOSTS: ${TFM_PRIVATE_HOST:-},localhost,127.0.0.1
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${ACCESS_PRIVATE_HTTPS_ORIGIN:-}
+
+  frontend-private:
+    extends:
+      file: compose.yaml
+      service: frontend
+    profiles: !override [private]
+    build: !reset null
+    ports: !override
+      - "127.0.0.1:15175:5174"
+    environment:
+      TFM_PRIVATE_HOST: ${TFM_PRIVATE_HOST:-}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:5174/__health"]
+    depends_on: !override
+      backend-private:
+        condition: service_healthy

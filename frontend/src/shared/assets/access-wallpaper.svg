@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- A seamless decorative tile of original operational symbols. -->
+  <g transform="translate(30 18)"><path d="M9 36h42a12 12 0 0 0 0-24A18 18 0 0 0 18 9 14 14 0 0 0 9 36Z"/></g>
+  <g transform="translate(240 30) rotate(18 20 25)"><path d="M12 36C10 14 23 3 33 0c9 16 4 34-9 43L12 36Z M12 22 2 32v12l12-5 M29 33l8 6-1 15-12-11 M12 46l-5 11 12-6"/><circle cx="24" cy="17" r="6"/></g>
+  <g transform="translate(454 20)"><path d="M2 6h22l9 9h32v38H2V6Z"/></g>
+  <g transform="translate(112 196) rotate(-9 25 28)"><rect x="0" y="0" width="52" height="19" rx="4"/><rect x="0" y="26" width="52" height="19" rx="4"/><path d="M9 9h1 M19 9h23 M9 35h1 M19 35h23 M26 45v15 M11 60h30"/></g>
+  <g transform="translate(338 168)"><path d="M27 0 52 11v21c0 15-25 29-25 29S2 47 2 32V11L27 0Z M15 29l10 10 15-18"/></g>
+  <g transform="translate(505 212)"><circle cx="12" cy="24" r="9"/><circle cx="53" cy="3" r="7"/><circle cx="54" cy="56" r="7"/><circle cx="0" cy="65" r="6"/><path d="m20 20 27-14 M20 30l28 22 M9 33 2 59"/></g>
+  <g transform="translate(28 370) rotate(8 20 28)"><rect x="2" y="19" width="40" height="34" rx="5"/><path d="M11 19V9a11 11 0 0 1 22 0v10 M22 33v8"/></g>
+  <g transform="translate(253 364) rotate(6 29 22)"><rect width="58" height="44" rx="5"/><path d="M0 12h58 M10 22h11v12H10z M30 24h17 M30 31h13 M30 37h9 M20 44v12 M9 56h31"/></g>
+  <g transform="translate(148 446) rotate(-12 19 28)"><rect width="39" height="57" rx="4"/><path d="m8 14 3 3 5-6 M22 14h10 m-24 14 3 3 5-6 M22 28h10 m-24 14 3 3 5-6 M22 42h10"/></g>
+  <g transform="translate(450 420)"><path d="m21 0 3 9 8 4 10-2 6 10-6 8v9l6 8-6 10-10-2-8 4-3 9H9l-3-9-8-4-10 2-6-10 6-8v-9l-6-8 6-10 10 2 8-4 3-9Z"/><circle cx="15" cy="33" r="11"/></g>
+  <g stroke-width="1.8"><path d="M155 113h14 M162 106v14 M588 354h12 M594 348v12 M352 487h12 M358 481v12 M71 234h10 M76 229v10 M555 112l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z M388 313l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/><circle cx="302" cy="121" r="2.5"/><circle cx="422" cy="95" r="2.5"/><circle cx="218" cy="306" r="2.5"/><circle cx="85" cy="490" r="2.5"/><circle cx="582" cy="497" r="2.5"/></g>
+</svg>

@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.1.0",
+  "environment": "local-synthetic-only",
+  "status": "Propuestas iniciales ajustables; pendientes corporativos no resueltos",
+  "pending_decisions": {
+    "ACC-PEN-001": {
+      "login": "email",
+      "normalization": "trim + lowercase; unicidad insensible a mayúsculas; sin quitar puntos ni sufijos +",
+      "onboarding": "administrative invitation only",
+      "invitation_ttl_seconds": 86400,
+      "bootstrap": "Comando backend idempotente explícito con correo .test y secreto generado/solicitado fuera de Git; sin credenciales por defecto"
+    },
+    "ACC-PEN-002": {
+      "capabilities": [
+        "accounts.read",
+        "accounts.create",
+        "accounts.update",
+        "accounts.deactivate",
+        "accounts.reactivate",
+        "accounts.sessions.revoke",
+        "capabilities.read",
+        "capabilities.grant",
+        "capabilities.revoke",
+        "audit.read",
+        "masters.read",
+        "masters.edit",
+        "masters.import",
+        "masters.structure",
+        "masters.publish",
+        "masters.export",
+        "masters.delegate"
+      ],
+      "scopes": ["ambito-a", "ambito-b"],
+      "last_administrator_protection": true,
+      "effective_administrator_capabilities": [
+        "accounts.read",
+        "accounts.create",
+        "accounts.reactivate",
+        "capabilities.read",
+        "capabilities.grant",
+        "capabilities.revoke"
+      ],
+      "effective_administrator_requires_delegable": true,
+      "self_administration": "No autoasignación, no cambios del propio estado administrativo"
+    },
+    "ACC-PEN-003": {
+      "password_change_revokes_all_sessions": true,
+      "password_reset_revokes_all_sessions": true,
+      "invalidate_pending_links": true,
+      "reactivation": "inactive -> pending -> active mediante nueva invitación y contraseña; concesiones anteriores revocadas, reconceder explícitamente"
+    },
+    "ACC-PEN-004": {
+      "session_idle_seconds": 1800,
+      "session_absolute_seconds": 28800,
+      "reset_ttl_seconds": 1800,
+      "password_min_length": 15,
+      "password_max_length": 128,
+      "password_validators": [
+        "longitud",
+        "contraseñas comunes Django",
+        "similitud atributos Django",
+        "mayúscula, número y carácter especial"
+      ],
+      "mandatory_composition": true,
+      "periodic_rotation": false,
+      "rate_limits": {
+        "login": {
+          "account_attempts": 5,
+          "origin_attempts": 30,
+          "window_seconds": 900
+        },
+        "reset_request": {
+          "account_attempts": 3,
+          "origin_attempts": 10,
+          "window_seconds": 900
+        },
+        "invitation_resend": {
+          "account_attempts": 3,
+          "origin_attempts": 10,
+          "window_seconds": 3600
+        },
+        "token_confirm": {
+          "origin_attempts": 20,
+          "window_seconds": 900
+        }
+      },
+      "rate_limit_note": "Restricción temporal; clave de cuenta pseudonimizada incluso inexistente. Nunca bloquear administrativamente. Redis aislado; si falla el limitador, denegar flujo sensible con 503, sin bypass.",
+      "remember_session_seconds": 604800
+    },
+    "ACC-PEN-005": {
+      "ordinary_email_update": false
+    },
+    "ACC-PEN-006": {
+      "simultaneous_sessions": true,
+      "max_sessions": null,
+      "logout": "current",
+      "revoke_all": "all including current"
+    },
+    "ACC-PEN-007": {
+      "automatic_cleanup": false,
+      "retention": "Sin plazo corporativo supuesto; conservar durante revisión local hasta limpieza explícita autorizada",
+      "mailpit_access": "127.0.0.1:18025; sin reenvío ni relé; mensajes sintéticos .test"
+    }
+  }
+}

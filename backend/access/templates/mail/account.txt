@@ -1,0 +1,22 @@
+BIGIC Integratel
+{{ title }}
+
+Hola{% if display_name %}, {{ display_name }}{% endif %}.
+{% if access_request_approved %}
+Tu solicitud de acceso fue aprobada. Activa tu cuenta con el siguiente enlace.
+{% endif %}
+{% if url %}
+Usa este enlace personal de un solo uso para continuar:
+{{ url }}
+
+Vigencia: {{ duration }} desde la emisión.
+Vence: {{ expiry }}.
+{% if private %}
+Este acceso es privado. Conecta tu dispositivo a Tailscale antes de abrir el enlace.
+{% endif %}
+Si no solicitaste este correo, puedes ignorarlo. No compartas el enlace.
+{% else %}
+La contraseña de tu cuenta se actualizó. Si no realizaste este cambio, contacta al administrador de la plataforma.
+{% endif %}
+BIGIC Integratel · Mensaje automático de seguridad.
+Nunca te solicitaremos tu contraseña por correo.
